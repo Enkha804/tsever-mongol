@@ -11,9 +11,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&subset=cyrillic&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{document.documentElement.dataset.colorblind=localStorage.getItem('colorblind')==='true'?'true':'false'}catch(e){document.documentElement.dataset.colorblind='false'}</script>
 <style>
 :root{--forest:#064e3b;--leaf:#047857;--leaf2:#0f766e;--onleaf:#fff;--sage:#d8f3dc;--bg:#ecfdf5;--surf:#fff;--text:#10231c;--mut:#475569;--soft:#d1fae5;--ink:#064e3b;--line:#bfe3d0;--bad:#b91c1c;--h1:#064e3b;--h2:#0f766e;--h3:#0e7490;--sh:0 4px 16px rgba(6,78,59,.12);--shl:0 14px 30px rgba(6,78,59,.2);--ok:#d1fae5;--okt:#065f46;--badbg:#fee2e2;--warn:#fef3c7;--warnt:#78350f;--r:16px;--mixk:#000;--tA:#dcfce7;--tB:#e0f2fe;--tC:#ede9fe;--tW1:#fef3c7;--tW2:#ffe4f1;--g1:rgba(16,185,129,.2);--g2:rgba(56,189,248,.18);--g3:rgba(251,191,36,.18)}
 [data-theme=dark]{--leaf:#34d399;--leaf2:#2dd4bf;--onleaf:#04251a;--bg:#06120e;--surf:#0e2118;--text:#ecfdf5;--mut:#a7c4b5;--soft:#16392a;--ink:#bbf7d0;--line:#255a42;--bad:#fca5a5;--h1:#03140d;--h2:#0b4a3a;--h3:#0c3b52;--sh:0 4px 16px rgba(0,0,0,.5);--shl:0 14px 30px rgba(0,0,0,.65);--ok:#0f3d2b;--okt:#86efac;--badbg:#3f1a1a;--warn:#3a3210;--warnt:#fde68a;--mixk:#fff;--tA:#0a2a22;--tB:#0b2236;--tC:#1b1638;--tW1:#2b2410;--tW2:#2e1427;--g1:rgba(16,185,129,.18);--g2:rgba(99,102,241,.2);--g3:rgba(244,114,182,.12)}
+:root{--okb:#059669;--badb:#b91c1c;--a1r:16,185,129;--a2r:14,165,233;--a3r:245,158,11;--a4r:236,72,153;--s1:#fcd34d;--s2:#6ee7b7;--s3:#f9a8d4;--bl1:#fde68a;--bl2:#fbbf24;--t1:#059669;--t2:#0284c7;--t3:#7c3aed;--warm:#b45309;--d1:#2563eb;--d2:#d97706;--d3:#7c3aed;--d4:#db2777;--k-plastic:#2563eb;--k-paper:#d97706;--k-glass:#0d9488;--k-organic:#65a30d;--k-hazard:#dc2626;--k-general:#6b7280}
+[data-theme=dark]{--okb:#34d399;--badb:#f87171;--warm:#fbbf24;--k-general:#9ca3af}
+/* Өнгө ялгах горим: Okabe-Ito (өнгөний сохрогчдод аюулгүй) палитр */
+[data-colorblind=true]{--leaf:#0072B2;--leaf2:#00507d;--onleaf:#fff;--forest:#00263d;--sage:#e3f1fb;--bg:#f2f8fc;--surf:#fff;--text:#10202b;--mut:#4a5b68;--soft:#dbeefa;--ink:#00314f;--line:#b5d3e6;--bad:#a84300;--h1:#00263d;--h2:#00507d;--h3:#0072B2;--ok:#d9ecfa;--okt:#00395c;--okb:#0072B2;--badbg:#fde5d3;--badb:#D55E00;--warn:#fff3b0;--warnt:#4d3d00;--tA:#e1f0fa;--tB:#fdf3d0;--tC:#fbe8dc;--tW1:#fff6cf;--tW2:#e1f0fa;--g1:rgba(0,114,178,.18);--g2:rgba(86,180,233,.22);--g3:rgba(240,228,66,.26);--a1r:0,114,178;--a2r:86,180,233;--a3r:230,159,0;--a4r:213,94,0;--s1:#F0E442;--s2:#56B4E9;--s3:#E69F00;--bl1:#F0E442;--bl2:#E69F00;--t1:#0072B2;--t2:#D55E00;--t3:#CC79A7;--warm:#9a4a00;--d1:#0072B2;--d2:#E69F00;--d3:#CC79A7;--d4:#D55E00;--k-plastic:#0072B2;--k-paper:#E69F00;--k-glass:#56B4E9;--k-organic:#009E73;--k-hazard:#D55E00;--k-general:#8a8f98}
+[data-colorblind=true][data-theme=dark]{--leaf:#56B4E9;--leaf2:#3d9fd6;--onleaf:#00182a;--forest:#020a12;--sage:#cfe8fa;--bg:#050e18;--surf:#0c1d2e;--text:#f1f7fc;--mut:#a9bfd0;--soft:#14344f;--ink:#cfe8fa;--line:#2a4d6b;--bad:#ffb27a;--h1:#020a12;--h2:#07304d;--h3:#0a4a73;--ok:#0a2f4e;--okt:#bfe3ff;--okb:#56B4E9;--badbg:#3a1d08;--badb:#D55E00;--warn:#3a3000;--warnt:#fff09a;--tA:#0a2238;--tB:#2a2208;--tC:#2b1608;--tW1:#2a2208;--tW2:#0a2238;--g1:rgba(86,180,233,.2);--g2:rgba(240,228,66,.12);--g3:rgba(213,94,0,.16);--a1r:86,180,233;--a2r:240,228,66;--a3r:230,159,0;--a4r:204,121,167;--s1:#F0E442;--s2:#56B4E9;--s3:#E69F00;--bl1:#F0E442;--bl2:#E69F00;--t1:#56B4E9;--t2:#E69F00;--t3:#CC79A7;--warm:#F0E442;--d1:#56B4E9;--d2:#E69F00;--d3:#CC79A7;--d4:#ff8a3d;--k-plastic:#2f8fd0;--k-paper:#E69F00;--k-glass:#7fcdf5;--k-organic:#00b386;--k-hazard:#ff7a2e;--k-general:#b0b5bd}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -204,23 +210,23 @@ ul{list-style:none}a{color:inherit;text-decoration:none}
 .back{text-align:center;margin-top:26px}
 /* ===== Vibrant palette upgrade ===== */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(560px 440px at 6% 10%,var(--g1),transparent 70%),radial-gradient(600px 480px at 94% 28%,var(--g2),transparent 70%),radial-gradient(640px 520px at 28% 96%,var(--g3),transparent 70%)}
-.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b,#ec4899)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,rgb(var(--a1r)),rgb(var(--a2r)),rgb(var(--a3r)),rgb(var(--a4r)))}
 .links a:hover{background:var(--soft);color:var(--ink)}
 .links a.on{background:var(--leaf);color:var(--onleaf)}
-.hero{background:radial-gradient(520px 300px at 88% 8%,rgba(251,191,36,.30),transparent 65%),radial-gradient(520px 340px at 6% 92%,rgba(52,211,153,.32),transparent 65%),radial-gradient(420px 260px at 55% 40%,rgba(56,189,248,.18),transparent 70%),linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3))}
-.hero::before{background:rgba(52,211,153,.14)}
-.hero::after{background:rgba(251,191,36,.14)}
-.pill{background:rgba(251,191,36,.2);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
-.hero h1 em{color:#fcd34d}
-.btn-l{background:linear-gradient(135deg,#fde68a,#fbbf24);color:#3b2300}
+.hero{background:radial-gradient(520px 300px at 88% 8%,rgba(var(--a3r),.30),transparent 65%),radial-gradient(520px 340px at 6% 92%,rgba(var(--a1r),.32),transparent 65%),radial-gradient(420px 260px at 55% 40%,rgba(var(--a2r),.18),transparent 70%),linear-gradient(135deg,var(--h1),var(--h2) 55%,var(--h3))}
+.hero::before{background:rgba(var(--a1r),.14)}
+.hero::after{background:rgba(var(--a3r),.14)}
+.pill{background:rgba(var(--a3r),.2);color:var(--s1);border:1px solid rgba(var(--a3r),.45)}
+.hero h1 em{color:var(--s1)}
+.btn-l{background:linear-gradient(135deg,var(--bl1),var(--bl2));color:#2b1b00}
 .btn-g{background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:var(--onleaf)}
-.stat{--c:#fcd34d;border:1px solid rgba(255,255,255,.2);border-top:5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,rgba(255,255,255,.06)),rgba(255,255,255,.08))}
-.stat:nth-child(2){--c:#6ee7b7}
-.stat:nth-child(3){--c:#f9a8d4}
+.stat{--c:var(--s1);border:1px solid rgba(255,255,255,.2);border-top:5px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,rgba(255,255,255,.06)),rgba(255,255,255,.08))}
+.stat:nth-child(2){--c:var(--s2)}
+.stat:nth-child(3){--c:var(--s3)}
 .stat strong{color:var(--c)}
 .stat span{color:#fff;opacity:.95}
 .sec h2,.gsec h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--ink);text-align:center}
-.sec h2::after,.gsec h2::after{content:"";display:block;width:72px;height:5px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,#10b981,#f59e0b,#ec4899)}
+.sec h2::after,.gsec h2::after{content:"";display:block;width:72px;height:5px;margin:10px auto 0;border-radius:9px;background:linear-gradient(90deg,rgb(var(--a1r)),rgb(var(--a3r)),rgb(var(--a4r)))}
 .alt{background:linear-gradient(160deg,var(--tA),var(--tB))}
 #dir.alt{background:linear-gradient(160deg,var(--tB),var(--tC))}
 #tips{background:linear-gradient(160deg,var(--tW1),var(--tW2))}
@@ -231,31 +237,101 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .card h4{color:color-mix(in srgb,var(--c) 58%,var(--mixk))}
 .card .badge{background:color-mix(in srgb,var(--c) 18%,var(--surf));color:color-mix(in srgb,var(--c) 58%,var(--mixk));font-weight:600}
 .card .tag{background:color-mix(in srgb,var(--c) 14%,var(--surf));color:color-mix(in srgb,var(--c) 58%,var(--mixk));font-weight:500}
-.quiz{background:var(--surf);border-top:6px solid #f59e0b}
-.pg div{background:linear-gradient(90deg,#10b981,#f59e0b)}
-.exp{border-left:5px solid #f59e0b}
+.quiz{background:var(--surf);border-top:6px solid rgb(var(--a3r))}
+.pg div{background:linear-gradient(90deg,rgb(var(--a1r)),rgb(var(--a3r)))}
+.exp{border-left:5px solid rgb(var(--a3r))}
+.opt.ok{border-color:var(--okb)}
+.opt.bad{border-color:var(--badb)}
 #q{background:var(--surf)}
-.tip{--c:#059669;border:1px solid var(--line);border-top:6px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--surf)),var(--surf) 55%)}
-.tip:nth-child(2){--c:#0284c7}
-.tip:nth-child(3){--c:#7c3aed}
+.tip{--c:var(--t1);border:1px solid var(--line);border-top:6px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--surf)),var(--surf) 55%)}
+.tip:nth-child(2){--c:var(--t2)}
+.tip:nth-child(3){--c:var(--t3)}
 .tip:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,var(--surf)),var(--surf) 70%);box-shadow:0 16px 32px color-mix(in srgb,var(--c) 30%,transparent)}
 .tip .e{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 10px;border-radius:50%;font-size:2.4rem;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 36%,transparent),color-mix(in srgb,var(--c) 12%,transparent));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
 .tip small{color:color-mix(in srgb,var(--c) 58%,var(--mixk));font-weight:600}
 .foot{position:relative;background:linear-gradient(135deg,var(--h1),var(--h2) 60%,var(--h3))}
-.foot::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#10b981,#38bdf8,#f59e0b,#ec4899)}
-.gsec{background:radial-gradient(circle at 8% 0%,rgba(16,185,129,.22),transparent 45%),radial-gradient(circle at 96% 20%,rgba(251,191,36,.2),transparent 40%),radial-gradient(circle at 50% 100%,rgba(236,72,153,.14),transparent 45%)}
+.foot::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,rgb(var(--a1r)),rgb(var(--a2r)),rgb(var(--a3r)),rgb(var(--a4r)))}
+.gsec{background:radial-gradient(circle at 8% 0%,rgba(var(--a1r),.22),transparent 45%),radial-gradient(circle at 96% 20%,rgba(var(--a3r),.2),transparent 40%),radial-gradient(circle at 50% 100%,rgba(var(--a4r),.14),transparent 45%)}
 .gm{border:2px solid color-mix(in srgb,var(--leaf) 40%,var(--line))}
-.hs{--c:#10b981;background:color-mix(in srgb,var(--c) 18%,var(--surf));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
-#hs-t{--c:#0ea5e9}
-#hs-c{--c:#f59e0b}
-.hud .hs:nth-child(4){--c:#ec4899}
-.stage{background:linear-gradient(180deg,color-mix(in srgb,#38bdf8 30%,var(--surf)),color-mix(in srgb,#34d399 28%,var(--surf)))}
-.tbar div{background:linear-gradient(90deg,#34d399,#fbbf24)}
+.hs{--c:rgb(var(--a1r));background:color-mix(in srgb,var(--c) 18%,var(--surf));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+#hs-t{--c:rgb(var(--a2r))}
+#hs-c{--c:rgb(var(--a3r))}
+.hud .hs:nth-child(4){--c:rgb(var(--a4r))}
+.stage{background:linear-gradient(180deg,color-mix(in srgb,rgb(var(--a2r)) 30%,var(--surf)),color-mix(in srgb,rgb(var(--a1r)) 28%,var(--surf)))}
+.tbar div{background:linear-gradient(90deg,rgb(var(--a1r)),rgb(var(--a3r)))}
+.pp.t{color:var(--warm)}
 .rank{background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:var(--onleaf)}
 .item.sel .nm{background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}
-@media(max-width:1040px){.links a{padding:8px 11px}}
-@media(max-width:900px){
-.tips,.stats{grid-template-columns:1fr}
+
+/* ===== Видео хичээлүүд ===== */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.vcard{--c:var(--t1);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--surf)),var(--surf) 55%);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:var(--r);box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;animation:up .4s ease both}
+.vcard:nth-child(2){--c:var(--t2)}
+.vcard:nth-child(3){--c:var(--t3)}
+.vcard:hover{transform:translateY(-6px);box-shadow:0 16px 32px color-mix(in srgb,var(--c) 30%,transparent)}
+.vframe{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--h1),var(--h3));display:grid;place-items:center;color:#fff;font-size:2.6rem}
+.vframe::before{content:"▶";opacity:.55}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vbody{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 20px 22px}
+.vbody .badge{background:color-mix(in srgb,var(--c) 18%,var(--surf));color:var(--ink);font-weight:600}
+.vbody h3{color:var(--ink);font-size:1.15rem;line-height:1.35}
+.vbody p{color:var(--mut);font-size:.94rem}
+.vlink{margin-top:auto;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.vlink:hover{color:var(--leaf)}
+.vnote{text-align:center;color:var(--mut);font-size:.9rem;margin:-14px auto 26px;max-width:640px}
+
+/* ===== Өнгө ялгах товч ба мэдэгдэл ===== */
+#cb{position:relative}
+.icon-btn.on{background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}
+#cb.on::after{content:"✓";position:absolute;right:-5px;top:-5px;width:18px;height:18px;border-radius:50%;background:var(--surf);color:var(--ink);border:2px solid var(--leaf);font:700 .7rem/14px 'Rubik',sans-serif}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--surf);padding:10px 22px;border-radius:999px;font-weight:600;box-shadow:var(--shl);opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Өнгө ялгах горим: өнгөнөөс гадна хэлбэр, хүрээний хэв маяг, текстэн шошго ===== */
+.shp{display:none}
+[data-colorblind=true] .shp{display:inline-block;margin:0 .25em;font-style:normal;font-weight:700;color:var(--ink)}
+[data-colorblind=true] [data-k=plastic],[data-colorblind=true] [data-bin=plastic]{--bs:solid}
+[data-colorblind=true] [data-k=paper],[data-colorblind=true] [data-bin=paper]{--bs:dashed}
+[data-colorblind=true] [data-k=glass],[data-colorblind=true] [data-bin=glass]{--bs:dotted}
+[data-colorblind=true] [data-k=organic],[data-colorblind=true] [data-bin=organic]{--bs:double}
+[data-colorblind=true] [data-k=hazard],[data-colorblind=true] [data-bin=hazard]{--bs:ridge}
+[data-colorblind=true] [data-bin=general]{--bs:groove}
+[data-colorblind=true] .card[data-k]{border-style:var(--bs);border-width:4px;border-top-width:8px;border-color:var(--c)}
+[data-colorblind=true] .card[data-k] h3,[data-colorblind=true] .card h4{color:var(--ink)}
+[data-colorblind=true] .card h4{display:block;padding-bottom:4px;border-bottom:2px solid var(--leaf)}
+[data-colorblind=true] .card h4.no{border-bottom:2px dashed var(--badb)}
+[data-colorblind=true] .card h4::before{font-size:.76rem;font-weight:700;padding:1px 7px;margin-right:6px;border-radius:6px;border:2px solid currentColor;white-space:nowrap}
+[data-colorblind=true] .card h4.yes::before{content:"[ЗӨВ / YES]"}
+[data-colorblind=true] .card h4.pr::before{content:"[БЭЛТГЭЛ / PREP]";border-style:dotted}
+[data-colorblind=true] .card h4.no::before{content:"[ХОРИГЛОНО / NO]";border-style:dashed}
+[data-colorblind=true] .card li::before{font-weight:900}
+[data-colorblind=true] .card .badge,[data-colorblind=true] .card .tag{color:var(--ink);border:1px solid var(--ink)}
+[data-colorblind=true] .opt{border-width:3px}
+[data-colorblind=true] .opt.ok{border-style:solid;border-width:4px;font-weight:600}
+[data-colorblind=true] .opt.bad{border-style:dashed;border-width:4px;font-weight:600}
+[data-colorblind=true] .opt.ok::before{content:"✔ [ЗӨВ / YES] ";font-weight:700}
+[data-colorblind=true] .opt.bad::before{content:"✖ [БУРУУ / NO] ";font-weight:700}
+[data-colorblind=true] .bin{border-style:var(--bs);border-width:4px}
+[data-colorblind=true] .bin .bn{font-weight:700}
+[data-colorblind=true] .say.ok::before{content:"✔ [ЗӨВ / YES] ";font-weight:700}
+[data-colorblind=true] .say.bad::before{content:"✖ [БУРУУ / NO] ";font-weight:700;margin-right:6px;color:var(--bad)}
+[data-colorblind=true] .say.bad{border:2px dashed var(--badb)}
+[data-colorblind=true] .say.ok{border:2px solid var(--okb)}
+[data-colorblind=true] .item.wrong .nm{border-style:dashed;border-width:3px}
+[data-colorblind=true] .hs.low small::after{content:" ⚠"}
+[data-colorblind=true] .chip.on::before{content:"✓ "}
+[data-colorblind=true] .links a.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+[data-colorblind=true] :is(.stat,.tip,.vcard){border-top-width:8px}
+[data-colorblind=true] :is(.stat,.tip,.vcard):nth-child(2){border-top-style:dashed}
+[data-colorblind=true] :is(.stat,.tip,.vcard):nth-child(3){border-top-style:dotted}
+[data-colorblind=true] :is(.tip,.vcard):nth-child(1) h3::before{content:"■ "}
+[data-colorblind=true] :is(.tip,.vcard):nth-child(2) h3::before{content:"▲ "}
+[data-colorblind=true] :is(.tip,.vcard):nth-child(3) h3::before{content:"● "}
+[data-colorblind=true] .tip small,[data-colorblind=true] .vlink{color:var(--ink)}
+[data-colorblind=true] :focus-visible{outline-width:4px}
+@media(max-width:1240px){.links a{padding:8px 10px}}
+@media(max-width:900px){.tips,.stats{grid-template-columns:1fr}}
+@media(max-width:1100px){
 .burger{display:flex}
 .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--surf);padding:12px 4%;box-shadow:0 10px 20px rgba(0,0,0,.15);transform:translateY(-130%);opacity:0;pointer-events:none;transition:.3s}
 .links.open{transform:none;opacity:1;pointer-events:auto}}
@@ -267,6 +343,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .bin{padding:14px 4px 10px}.bin .bn{font-size:.82rem}.bin small{font-size:.62rem}.nm{font-size:.95rem}
 .sum{grid-template-columns:repeat(2,1fr)}.ovc{padding:22px 16px}}
 @media(hover:none){.bin kbd{display:none}}
+@media(max-width:420px){.logo{font-size:1.05rem}.icon-btn{width:38px;height:38px;font-size:1rem}.tools{gap:6px}}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -277,10 +354,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="wrap">
 <a href="#home" class="logo">♻️ Цэвэр<b>Монгол</b></a>
 <nav><ul class="links" id="links">
-<li><a href="#home">Нүүр</a></li><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#dir">Дахивар цэгүүд</a></li>
+<li><a href="#home">Нүүр</a></li><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#videos">Видео</a></li><li><a href="#dir">Дахивар цэгүүд</a></li>
 </ul></nav>
 <div class="tools">
 <button class="icon-btn" id="theme" aria-label="Өнгөний горим солих" title="Харанхуй / Гэрэлтэй горим">🌙</button>
+<button class="icon-btn" id="cb" aria-pressed="false" aria-label="Өнгө ялгах горим" title="Өнгө ялгах горим (өнгө ялгахад бэрхшээлтэй хүмүүст)">👁️</button>
 <button class="icon-btn burger" id="burger" aria-label="Цэс нээх" aria-expanded="false"><i></i><i></i><i></i></button>
 </div>
 </div>
@@ -324,6 +402,43 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <article class="tip"><div class="e">♻️</div><h3>Дахин боловсруулах</h3><small>Recycle</small><ul>
 <li>Хогоо гэртээ төрлөөр нь ангил.</li><li>Сав баглаа боодлыг зайлж цэвэрлээд хай.</li><li>Дахивар авах цэгт тогтмол хүргэ.</li><li>Органик хогоор бордоо хийж үз.</li></ul></article>
 </div></div></section>
+
+<section class="sec" id="videos"><div class="wrap">
+<h2>Видео хичээлүүд</h2><p class="sub">Хог ангилах, хуванцарын бохирдол, дахин боловсруулах талаар богино, сонирхолтой видеонууд.</p>
+<p class="vnote">🌐 Эдгээр нь англи хэлтэй TED-Ed видеонууд. Тоглуулагчийн ⚙️ цэснээс хадмал орчуулга (CC)-г асаагаарай.</p>
+<!--
+
+<div class="vgrid">
+
+<!-- ВИДЕО 1: дахин боловсруулалтын төөрөгдөл (TED-Ed, Shannon Odell) -->
+<article class="vcard">
+<div class="vframe" data-yt="_EF4LXLxquM" data-title="Дахин боловсруулалтад төөрөлдөж байна уу? (TED-Ed)"></div>
+<div class="vbody"><span class="badge">♻️ Хог ангилах</span>
+<h3>Дахин боловсруулалтад төөрөлдөж байна уу?</h3>
+<p>Дахин боловсруулалтын талаарх түгээмэл төөрөгдөл, хогоо зөв ангилахад тулгардаг бэрхшээлийг тайлбарласан TED-Ed хичээл.</p>
+<a class="vlink" href="#videos" target="_blank" rel="noopener noreferrer">YouTube дээр үзэх ↗</a></div>
+</article>
+
+<!-- ВИДЕО 2: хуванцарын бохирдол (TED-Ed, Emma Bryce) -->
+<article class="vcard">
+<div class="vframe" data-yt="_6xlNyWPpB8" data-title="Хаясан хуванцар чинь хаашаа явдаг вэ? (TED-Ed)"></div>
+<div class="vbody"><span class="badge">🧴 Хуванцарын бохирдол</span>
+<h3>Хаясан хуванцар чинь хаашаа явдаг вэ?</h3>
+<p>Бидний хаясан хуванцар савны хувь заяа, байгаль орчинд үзүүлэх нөлөөг харуулсан TED-Ed хичээл.</p>
+<a class="vlink" href="#videos" target="_blank" rel="noopener noreferrer">YouTube дээр үзэх ↗</a></div>
+</article>
+
+<!-- ВИДЕО 3: органик хог, бордоо (TED-Ed, Matthew Ross) -->
+<article class="vcard">
+<div class="vframe" data-yt="V8miLevRI_o" data-title="Хорхойгоор хүнсний хаягдлыг бордоо болгох (TED-Ed)"></div>
+<div class="vbody"><span class="badge">🥬 Органик хог</span>
+<h3>Хорхойгоор хүнсний хаягдлыг бордоо болгох</h3>
+<p>Улаан хорхойн тусламжтайгаар гал тогооны органик хаягдлыг ашигтай бордоо болгодог арга.</p>
+<a class="vlink" href="#videos" target="_blank" rel="noopener noreferrer">YouTube дээр үзэх ↗</a></div>
+</article>
+
+</div>
+</div></section>
 
 <section class="sec alt" id="dir"><div class="wrap">
 <h2>Дахивар авах цэгүүд</h2><p class="sub">Дүүргээр шүүх эсвэл нэрээр хайна уу.</p>
@@ -409,22 +524,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <footer class="foot">
 <div class="wrap">
 <div><a href="#home" class="logo">♻️ Цэвэр<b>Монгол</b></a><p>Хог хаягдлын зөв соёлыг төлөвшүүлж, Монгол орны байгалийг хойч үедээ өвлүүлэхэд зориулсан боловсролын сайт.</p></div>
-<div><h4>Холбоос: Чи залгаад хэрэг байхгүй угаасаа утасаа авахгүй.</h4><ul><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#dir">Дахивар цэгүүд</a></li></ul></div>
+<div><h4>Холбоос:Чи залгаад хэрэг байхгүй угаасаа утасаа авахгүй. 30000500 5026550039.</h4><ul><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#videos">Видео</a></li><li><a href="#dir">Дахивар цэгүүд</a></li></ul></div>
 </div>
 <p class="copy">© <span id="yr"></span> Манай багийн эрх хуулиар хуулиар хамгаалагдсан, итгэхгүй бол асуу.</p>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="icon-btn" id="top" aria-label="Дээш буцах">↑</button>
 
 <script>
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const li=a=>a.map(i=>`<li>${i}</li>`).join('');
+const SHP={plastic:'■',paper:'▲',glass:'●',organic:'◆',hazard:'★',general:'▬'};
 
 /* Theme */
 const root=document.documentElement,tb=$('#theme');
 function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
 setTheme(root.dataset.theme||'light');
 tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+/* Өнгө ялгах горим */
+const cbb=$('#cb');let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400)}
+function setCB(on,say){root.dataset.colorblind=on?'true':'false';cbb.classList.toggle('on',on);cbb.setAttribute('aria-pressed',on);cbb.title='Өнгө ялгах горим: '+(on?'асаалттай':'унтраалттай');try{localStorage.setItem('colorblind',on?'true':'false')}catch(e){}if(say)toast('👁️ Өнгө ялгах горим '+(on?'асаалаа':'унтарлаа'))}
+setCB(root.dataset.colorblind==='true');
+cbb.onclick=()=>setCB(root.dataset.colorblind!=='true',true);
 
 /* Nav */
 const bg=$('#burger'),lk=$('#links');
@@ -444,7 +568,7 @@ const waste=[
 {id:'organic',c:'#65a30d',ic:'🍎',t:'Органик',inc:['Хүнсний ногоо, жимсний хальс','Өндөгний хальс, цайны шингэн','Үлдсэн хоол, талх','Ногоон өвс, навч'],prep:['Хуванцар уутнаас тусад нь хай','Боломжтой бол бордоо хий','Шингэнийг шүүж хаях'],no:['Яс, том хэмжээний мах','Хуванцар, металл','Тамхины иш']},
 {id:'hazard',c:'#dc2626',ic:'🔋',t:'Аюултай хог',inc:['Хуучин батарей, аккумулятор','Хугарсан термометр','Лак, будгийн сав, химийн бодис','Цахилгаан хаягдал'],prep:['Тусдаа битүү саванд хий','Цуглуулах цэгт тусад нь хүргэ','Хүүхдийн гарт хүрэхээргүй газар хадгал'],no:['Энгийн хогийн савд хаях','Шатаах','Бусад хогтой хольж хаях']}];
 function renderW(f='all'){
-$('#sg').innerHTML=waste.filter(w=>f==='all'||w.id===f).map(w=>`<article class="card" style="--c:${w.c}"><div class="ch"><div class="ci">${w.ic}</div><h3>${w.t}</h3></div><h4>Юу орох вэ?</h4><ul>${li(w.inc)}</ul><h4>Хэрхэн бэлтгэх вэ?</h4><ul>${li(w.prep)}</ul><h4 class="no">Юу хориглох вэ?</h4><ul class="no">${li(w.no)}</ul></article>`).join('')}
+$('#sg').innerHTML=waste.filter(w=>f==='all'||w.id===f).map(w=>`<article class="card" data-k="${w.id}" style="--c:var(--k-${w.id})"><div class="ch"><div class="ci">${w.ic}</div><h3>${w.t}<span class="shp" aria-hidden="true">${SHP[w.id]}</span></h3></div><h4 class="yes">Юу орох вэ?</h4><ul>${li(w.inc)}</ul><h4 class="pr">Хэрхэн бэлтгэх вэ?</h4><ul>${li(w.prep)}</ul><h4 class="no">Юу хориглох вэ?</h4><ul class="no">${li(w.no)}</ul></article>`).join('')}
 $('#sf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#sf .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderW(b.dataset.f)};
 renderW();
 
@@ -480,11 +604,11 @@ const drops=[
 ['Ногоон Хөгжил','Хан-Уул','15-р хороо, жишээ хаяг',['Аюултай хог','Цахилгаан хаягдал'],'Мя–Ба 10:00–17:00'],
 ['Чингэлтэй Дахивар','Чингэлтэй','6-р хороо, жишээ хаяг',['Цаас','Хуванцар'],'Да–Ба 09:00–17:00'],
 ['Бордоо Булан','Чингэлтэй','11-р хороо, жишээ хаяг',['Органик','Шил'],'Да–Бя 10:00–16:00']];
-const DC={'Сүхбаатар':'#2563eb','Баянзүрх':'#d97706','Хан-Уул':'#7c3aed','Чингэлтэй':'#db2777'};
+const DC={'Сүхбаатар':'var(--d1)','Баянзүрх':'var(--d2)','Хан-Уул':'var(--d3)','Чингэлтэй':'var(--d4)'};
 let dist='all';
 function renderD(){const t=$('#q').value.trim().toLowerCase();
 const l=drops.filter(d=>(dist==='all'||d[1]===dist)&&(!t||d.flat(2).join(' ').toLowerCase().includes(t)));
-$('#dg').innerHTML=l.map(d=>`<article class="card" style="--c:${DC[d[1]]||'#2563eb'}"><span class="badge">${d[1]} дүүрэг</span><h3 style="margin-top:10px">${d[0]}</h3><p class="meta">📍 ${d[2]}</p><div class="tags">${d[3].map(x=>`<span class="tag">${x}</span>`).join('')}</div><p class="meta">🕒 ${d[4]}</p></article>`).join('');
+$('#dg').innerHTML=l.map(d=>`<article class="card" style="--c:${DC[d[1]]||'var(--d1)'}"><span class="badge">${d[1]} дүүрэг</span><h3 style="margin-top:10px">${d[0]}</h3><p class="meta">📍 ${d[2]}</p><div class="tags">${d[3].map(x=>`<span class="tag">${x}</span>`).join('')}</div><p class="meta">🕒 ${d[4]}</p></article>`).join('');
 $('#de').hidden=l.length>0}
 $('#df').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#df .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');dist=b.dataset.d;renderD()};
 $('#q').oninput=renderD;renderD();
@@ -531,7 +655,7 @@ const hud={t:$('#gt'),s:$('#gs'),c:$('#gc'),cl:$('#gcl'),b:$('#gb'),bar:$('#gtb'
 const G={state:'idle',score:0,streak:0,max:0,ok:0,bad:0,time:60000,curIdx:-1,cur:null,deck:[],busy:false,sel:false,wrongs:[],best:0,last:0,timer:null,run:0};
 try{G.best=+localStorage.getItem('ecoBest')||0}catch(e){}
 
-binsEl.innerHTML=BKEYS.map((k,i)=>{const b=BINS[k];return `<button class="bin" data-bin="${k}" style="--c:${b.c}" aria-label="${b.n} (${i+1})"><kbd>${i+1}</kbd><span class="bi">${b.i}</span><span class="bn">${b.n}</span><small>${b.s}</small></button>`}).join('');
+binsEl.innerHTML=BKEYS.map((k,i)=>{const b=BINS[k];return `<button class="bin" data-bin="${k}" style="--c:var(--k-${k})" aria-label="${b.n} (${i+1})"><kbd>${i+1}</kbd><span class="bi">${b.i}</span><span class="bn"><span class="shp" aria-hidden="true">${SHP[k]}</span>${b.n}</span><small>${b.s}</small></button>`}).join('');
 
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -584,7 +708,7 @@ G.bad++;G.streak=0;
 if(!G.wrongs.includes(G.curIdx))G.wrongs.push(G.curIdx);
 face(binEl,'🙈');anim(binEl,'shake');
 itemEl.classList.add('wrong');
-say('bad',`<span><b>❌ ${G.cur[1]}</b> — ${BINS[G.cur[2]].n} савд хаяна. ${G.cur[3]}</span>`,3600);
+say('bad',`<span><b>❌ ${G.cur[1]}</b> — ${BINS[G.cur[2]].n}<span class="shp" aria-hidden="true">${SHP[G.cur[2]]}</span> савд хаяна. ${G.cur[3]}</span>`,3600);
 updHud();
 setTimeout(()=>{if(run!==G.run)return;nextItem();G.busy=false},800);
 }}
@@ -664,6 +788,18 @@ $('#gstart').onclick=startGame;$('#gagain').onclick=startGame;$('#grestart').onc
 $('#gresume').onclick=resumeGame;$('#gpause').onclick=pauseGame;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 updHud();updTime();
+
+/* Видео хичээлүүд: data-yt дотор YouTube ID эсвэл бүтэн линк байж болно */
+$$('[data-yt]').forEach(el=>{
+const raw=el.dataset.yt.trim(),m=raw.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/),id=m?m[1]:raw;
+const f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&hl=mn&cc_load_policy=1';
+f.title=el.dataset.title||'YouTube видео';f.loading='lazy';f.allowFullscreen=true;
+f.referrerPolicy='strict-origin-when-cross-origin';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+el.appendChild(f);
+const a=el.closest('.vcard').querySelector('.vlink');if(a)a.href='https://www.youtube.com/watch?v='+encodeURIComponent(id);
+});
 
 /* ===== Хуудас солих (Нүүр ⇄ Тоглоом) ===== */
 const siteV=$('#siteView'),gameV=$('#gameView');
