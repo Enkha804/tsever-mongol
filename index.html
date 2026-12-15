@@ -12,6 +12,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&subset=cyrillic&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>try{document.documentElement.dataset.colorblind=localStorage.getItem('colorblind')==='true'?'true':'false'}catch(e){document.documentElement.dataset.colorblind='false'}</script>
+<script>
+(function(){
+var D={color:'none',fs:100,ws:0,ls:0,hl:false,bc:false,tx:false,motion:false,zm:0},r=document.documentElement;
+function num(v,a,b,d){v=+v;return isFinite(v)?Math.min(b,Math.max(a,v)):d}
+function load(){var j={};try{j=JSON.parse(localStorage.getItem('a11y')||'{}')||{}}catch(e){}
+return{color:['gray','contrast','muted'].indexOf(j.color)>-1?j.color:'none',fs:num(j.fs,80,160,100),ws:num(j.ws,0,10,0),ls:num(j.ls,0,12,0),hl:!!j.hl,bc:!!j.bc,tx:!!j.tx,motion:!!j.motion,zm:[110,125,150].indexOf(+j.zm)>-1?+j.zm:0}}
+r.classList.add('js');window.A11Y={D:D,s:load(),
+save:function(){try{localStorage.setItem('a11y',JSON.stringify(this.s))}catch(e){}},
+apply:function(){var s=this.s,st=r.style,ok=window.CSS&&CSS.supports&&CSS.supports('zoom','1.25'),z=ok&&s.zm?s.zm/100:1;
+if(s.color==='none')r.removeAttribute('data-filter');else r.dataset.filter=s.color;
+st.setProperty('--a-fs',s.fs/100);st.setProperty('--ws',s.ws);st.setProperty('--ls',s.ls);st.setProperty('--tx',s.tx?1.15:1);st.setProperty('--zm',z);
+r.classList.toggle('hl',s.hl);r.classList.toggle('bc',s.bc);r.classList.toggle('tx',s.tx);r.classList.toggle('calm',!!s.motion||s.color==='muted');
+r.classList.toggle('zm-m',innerWidth/z<=900);
+r.classList.toggle('nav-m',s.fs*(s.tx?1.15:1)>=125||s.ls>=6||s.ws>=4||z>1)}};
+A11Y.apply();addEventListener('resize',function(){A11Y.apply()});
+})();
+</script>
 <style>
 :root{--forest:#064e3b;--leaf:#047857;--leaf2:#0f766e;--onleaf:#fff;--sage:#d8f3dc;--bg:#ecfdf5;--surf:#fff;--text:#10231c;--mut:#475569;--soft:#d1fae5;--ink:#064e3b;--line:#bfe3d0;--bad:#b91c1c;--h1:#064e3b;--h2:#0f766e;--h3:#0e7490;--sh:0 4px 16px rgba(6,78,59,.12);--shl:0 14px 30px rgba(6,78,59,.2);--ok:#d1fae5;--okt:#065f46;--badbg:#fee2e2;--warn:#fef3c7;--warnt:#78350f;--r:16px;--mixk:#000;--tA:#dcfce7;--tB:#e0f2fe;--tC:#ede9fe;--tW1:#fef3c7;--tW2:#ffe4f1;--g1:rgba(16,185,129,.2);--g2:rgba(56,189,248,.18);--g3:rgba(251,191,36,.18)}
 [data-theme=dark]{--leaf:#34d399;--leaf2:#2dd4bf;--onleaf:#04251a;--bg:#06120e;--surf:#0e2118;--text:#ecfdf5;--mut:#a7c4b5;--soft:#16392a;--ink:#bbf7d0;--line:#255a42;--bad:#fca5a5;--h1:#03140d;--h2:#0b4a3a;--h3:#0c3b52;--sh:0 4px 16px rgba(0,0,0,.5);--shl:0 14px 30px rgba(0,0,0,.65);--ok:#0f3d2b;--okt:#86efac;--badbg:#3f1a1a;--warn:#3a3210;--warnt:#fde68a;--mixk:#fff;--tA:#0a2a22;--tB:#0b2236;--tC:#1b1638;--tW1:#2b2410;--tW2:#2e1427;--g1:rgba(16,185,129,.18);--g2:rgba(99,102,241,.2);--g3:rgba(244,114,182,.12)}
@@ -27,12 +44,12 @@ body{font-family:'Rubik',system-ui,sans-serif;background:var(--bg);color:var(--t
 ul{list-style:none}a{color:inherit;text-decoration:none}
 .wrap{width:min(1140px,92%);margin-inline:auto}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
-#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#74c69d,#40916c);z-index:200}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:linear-gradient(90deg,#74c69d,#40916c);z-index:200}
 .nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
-.logo{font-weight:700;font-size:1.25rem;color:var(--ink)}.logo b{color:var(--leaf)}
+.logo{font-weight:700;font-size:20px;color:var(--ink)}.logo b{color:var(--leaf)}
 .links{display:flex;gap:4px}
-.links a{padding:8px 14px;border-radius:999px;font-weight:500;transition:.2s;white-space:nowrap}
+.links a{padding:8px 9px;border-radius:999px;font-weight:500;font-size:15px;transition:.2s;white-space:nowrap}
 .links a:hover,.links a.on{background:var(--soft);color:var(--ink)}
 .links a[href="#game"]::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#f59e0b;vertical-align:middle;animation:pulse 1.4s ease-in-out infinite}
 .tools{display:flex;gap:8px;align-items:center}
@@ -329,10 +346,153 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 [data-colorblind=true] :is(.tip,.vcard):nth-child(3) h3::before{content:"● "}
 [data-colorblind=true] .tip small,[data-colorblind=true] .vlink{color:var(--ink)}
 [data-colorblind=true] :focus-visible{outline-width:4px}
-@media(max-width:1240px){.links a{padding:8px 10px}}
+/* ===== Хүртээмж: глобал эффектүүд ===== */
+html{font-size:calc(100% * var(--a-fs,1) * var(--tx,1));word-spacing:calc(var(--ws,0) * .05em);letter-spacing:calc(var(--ls,0) * .01em)}
+button,input,select,textarea{letter-spacing:inherit;word-spacing:inherit}
+html[data-filter=gray]{filter:grayscale(1)}
+html[data-filter=contrast]{filter:contrast(1.45) saturate(1.1)}
+html[data-filter=muted]{filter:saturate(.45)}
+html.tx body{line-height:1.85}
+html.tx h1,html.tx h2,html.tx h3{line-height:1.35}
+html.hl a:not(.btn){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px;outline:2px solid color-mix(in srgb,var(--leaf) 70%,transparent);outline-offset:2px;border-radius:4px;background-color:color-mix(in srgb,#fde047 35%,transparent)}
+html.hl a.btn{outline:3px solid #fde047;outline-offset:3px}
+:root{--cur:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l7.5 19 2.6-7.9L21 10.5z' fill='white' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto;--curp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l7.5 19 2.6-7.9L21 10.5z' fill='%23fde047' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,pointer}
+html.bc,html.bc *{cursor:var(--cur)!important}
+html.bc :is(a,button,[role=button],[role=switch],[role=tab],summary,label,select,input[type=range],.chip,.bin,.opt,.item,.crow){cursor:var(--curp)!important}
+#siteView,footer.foot{zoom:var(--zm,1)}
+html.zm-m .tips,html.zm-m .stats{grid-template-columns:1fr}
+html.zm-m .foot .wrap{grid-template-columns:1fr}
+html.zm-m .sec{padding:56px 0}
+html.zm-m .hero{padding:64px 0 48px}
+html.zm-m .quiz{padding:22px 18px}
+html.nav-m .burger{display:flex}
+html.nav-m .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--surf);padding:12px 4%;box-shadow:0 10px 20px rgba(0,0,0,.15);transform:translateY(-130%);opacity:0;pointer-events:none;transition:.3s;max-height:calc(100vh - 64px);overflow:auto}
+html.nav-m .links.open{transform:none;opacity:1;pointer-events:auto}
+html.nav-m .links a{font-size:1rem}
+#a11yBtn{color:var(--ink);display:inline-grid;place-items:center}
+html.a11y-open #a11yBtn{background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}
+
+/* ===== Хүртээмжийн тохиргооны самбар ===== */
+.a11y-ov{position:fixed;inset:0;z-index:400;background:rgba(3,15,10,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity .3s}
+.a11y-ov.show{opacity:1}
+.a11y{position:fixed;top:0;right:0;bottom:0;z-index:410;width:min(430px,100%);display:flex;flex-direction:column;background:var(--surf);color:var(--text);border-left:3px solid var(--leaf);box-shadow:-16px 0 40px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .35s cubic-bezier(.3,1,.4,1);font-size:16px;line-height:1.5;word-spacing:0;letter-spacing:0}
+.a11y.show{transform:none}
+.a11y-h{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2) 60%,var(--h3))}
+.a11y-h h2{flex:1;font-size:18px;line-height:1.3;color:#fff}
+.a11y-x{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.a11y-x:hover{background:rgba(255,255,255,.18)}
+.a11y-b{flex:1;overflow:auto;padding:16px 18px 6px;overscroll-behavior:contain}
+.a11y-s{padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line)}
+.a11y-s:last-child{border-bottom:0;margin-bottom:0}
+.a11y-s h3{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:16px;color:var(--ink)}
+.a11y-s h4{margin:14px 0 8px;font-size:14px;color:var(--mut);font-weight:500}
+.a11y-f{padding:14px 18px;border-top:1px solid var(--line);background:var(--surf)}
+.a11y-f .btn{width:100%}
+.acards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:92px;padding:12px 8px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);font:600 14px/1.3 'Rubik',sans-serif;text-align:center;cursor:pointer;transition:.2s}
+.acard .ai{font-size:26px;line-height:1.1}
+.acard small{font-weight:400;font-size:12px;color:var(--mut)}
+.acard:hover{border-color:var(--leaf);transform:translateY(-2px)}
+.acard[aria-pressed=true]{border-color:var(--leaf);background:var(--soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 30%,transparent)}
+.acard[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--leaf);color:var(--onleaf);font:700 12px/20px 'Rubik',sans-serif}
+.alink{margin-top:8px;padding:6px 2px;border:0;background:none;color:var(--ink);font:600 14px 'Rubik',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:14px;background:var(--soft)}
+.atab{padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 13px/1.25 'Rubik',sans-serif;cursor:pointer}
+.atab[aria-selected=true]{background:var(--surf);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18);text-decoration:underline;text-underline-offset:4px}
+.apane{margin-top:12px}
+.arng{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.arng input{width:100%;height:28px;accent-color:var(--leaf)}
+.arb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surf);color:var(--ink);font:700 20px 'Rubik',sans-serif;cursor:pointer}
+.arb:hover{border-color:var(--leaf)}
+.arow-h{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:14px;color:var(--mut)}
+.arow-h b{color:var(--ink);font-size:16px}
+.aprev{margin-top:10px;padding:12px 14px;border:2px dashed var(--line);border-radius:12px;color:var(--text);font-size:calc(16px * var(--a-fs,1));line-height:1.6;word-spacing:calc(var(--ws,0) * .05em);letter-spacing:calc(var(--ls,0) * .01em)}
+.atogs{display:grid;gap:8px;margin-top:14px}
+.atog{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font:500 15px/1.3 'Rubik',sans-serif;text-align:left;cursor:pointer;transition:.2s}
+.atog:hover{border-color:var(--leaf)}
+.atog .tl{flex:1}
+.atog .tl small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.atog .st{font-size:12px;font-weight:600;color:var(--mut)}
+.atog .sw{position:relative;flex:none;width:46px;height:26px;border-radius:99px;background:var(--line);transition:.2s}
+.atog .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surf);box-shadow:0 1px 4px rgba(0,0,0,.4);transition:.2s}
+.atog[aria-checked=true]{border-color:var(--leaf);background:var(--soft)}
+.atog[aria-checked=true] .sw{background:var(--leaf)}
+.atog[aria-checked=true] .sw::after{transform:translateX(20px)}
+.atog[aria-checked=true] .st{color:var(--ink)}
+.azl{display:flex;gap:8px;margin:8px 0 0 4px;flex-wrap:wrap}
+@media(max-width:520px){.a11y{width:100%;border-left:0}}
+/* ===== Хог хаягдлын судалгаа ===== */
+.rs-intro{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start;margin-bottom:28px;padding:26px;background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--leaf);border-radius:var(--r);box-shadow:var(--sh)}
+.rs-intro h3,.rs-h{color:var(--ink);font-size:1.25rem;margin-bottom:10px}
+.rs-intro p{margin-bottom:10px}
+.why{display:grid;gap:10px;counter-reset:w}
+.why li{position:relative;padding:10px 12px 10px 46px;background:var(--soft);color:var(--ink);border-radius:12px;font-size:.93rem;counter-increment:w}
+.why li::before{content:counter(w);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--leaf);color:var(--onleaf);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.rfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:34px}
+.rfact{--c:var(--t1);padding:20px 16px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--surf)),var(--surf) 65%);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:var(--r);box-shadow:var(--sh);transition:transform .3s,box-shadow .3s}
+.rfact:nth-child(2){--c:var(--d2)}.rfact:nth-child(3){--c:var(--t3)}.rfact:nth-child(4){--c:var(--t2)}.rfact:nth-child(5){--c:var(--k-glass)}.rfact:nth-child(6){--c:var(--k-organic)}
+.rfact:hover{transform:translateY(-5px);box-shadow:0 16px 32px color-mix(in srgb,var(--c) 30%,transparent)}
+.rfact strong{display:block;font-size:2.2rem;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.rfact>span{display:block;margin:4px 0 8px;font-size:.93rem}
+.rfact small{display:inline-block;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,var(--surf));color:var(--ink);font-size:.76rem;font-weight:500}
+.rchart{margin-bottom:34px;padding:24px;background:var(--surf);border:1px solid var(--line);border-top:6px solid rgb(var(--a3r));border-radius:var(--r);box-shadow:var(--sh)}
+.rchart .chips{justify-content:flex-start;margin-bottom:14px}
+.rnote{margin:0 0 12px;font-size:.9rem;color:var(--mut)}
+.crow{display:grid;grid-template-columns:minmax(120px,210px) 1fr 58px;align-items:center;gap:12px;width:100%;padding:6px 8px;border:2px solid transparent;border-radius:12px;background:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;transition:.2s}
+.crow:hover,.crow.sel{background:var(--soft);border-color:var(--leaf)}
+.clab{font-size:.92rem;line-height:1.3}
+.ctrack{height:22px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.cfill{display:block;height:100%;width:0;min-width:4px;border-radius:99px;background:var(--gc);transition:width .7s cubic-bezier(.3,1,.4,1)}
+.cval{font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.g-org{--gc:var(--k-organic)}.g-rec{--gc:var(--k-plastic)}.g-haz{--gc:var(--k-hazard)}.g-gen{--gc:var(--k-general)}.g-ash{--gc:var(--d2)}
+.cleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;font-size:.86rem;color:var(--ink)}
+.cleg span{display:inline-flex;align-items:center;gap:6px}
+.cleg i{width:16px;height:16px;border-radius:5px;background:var(--gc)}
+.cinfo{margin-top:14px;padding:12px 16px;min-height:3.4em;background:var(--soft);color:var(--ink);border-left:5px solid rgb(var(--a3r));border-radius:12px}
+.csum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.csum div{padding:10px 12px;text-align:center;font-size:.85rem;color:var(--ink);background:color-mix(in srgb,var(--gc) 16%,var(--surf));border:2px solid color-mix(in srgb,var(--gc) 55%,transparent);border-radius:14px}
+.csum b{display:block;font-size:1.3rem}
+.rtw{margin-bottom:34px;overflow-x:auto;border-radius:var(--r);box-shadow:var(--sh)}
+.rt{width:100%;min-width:680px;border-collapse:collapse;background:var(--surf)}
+.rt caption{padding:12px 16px;text-align:left;font-weight:600;color:var(--ink);background:var(--surf)}
+.rt th{padding:12px 14px;text-align:left;font-size:.88rem;color:var(--ink);background:var(--soft)}
+.rt td{padding:12px 14px;vertical-align:top;font-size:.92rem;border-top:1px solid var(--line)}
+.rt td.n{font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rt td:first-child{min-width:190px}
+.rbar-h{margin:0 0 14px}
+.rbar-g{margin-bottom:34px}
+.rkey{padding:30px;color:#fff;background:linear-gradient(135deg,var(--h1),var(--h2) 60%,var(--h3));border-radius:22px;box-shadow:var(--shl)}
+.rkey h3{margin-bottom:14px;font-size:1.4rem;color:#fff;text-align:left}
+.rkey ol{display:grid;gap:10px;margin-bottom:20px;counter-reset:k}
+.rkey li{position:relative;padding:10px 14px 10px 52px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;counter-increment:k}
+.rkey li::before{content:counter(k);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--s1);color:#2b1b00;font-weight:700;display:grid;place-items:center}
+.rkey .acts{display:flex;flex-wrap:wrap;gap:10px}
+.rsrc{margin-top:24px;padding:14px 18px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);font-size:.9rem}
+.rsrc summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.rsrc ol{margin:10px 0 0 20px;list-style:decimal}
+.rsrc li{margin-bottom:6px}
+.rsrc a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.rsrc p{margin-top:8px;color:var(--mut)}
+[data-colorblind=true] .g-org .cfill{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 9px)}
+[data-colorblind=true] .g-haz .cfill{background-image:radial-gradient(rgba(255,255,255,.75) 2px,transparent 2.6px);background-size:9px 9px}
+[data-colorblind=true] .g-gen .cfill{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 3px,transparent 3px 8px)}
+[data-colorblind=true] .g-ash .cfill{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.3) 0 4px,transparent 4px 9px)}
+[data-colorblind=true] .cleg i,[data-colorblind=true] .csum div{border-style:solid}
+[data-colorblind=true] .g-gen.csum-i,[data-colorblind=true] .csum .g-gen{border-style:dotted}
+[data-colorblind=true] .csum .g-org{border-style:double}
+[data-colorblind=true] .csum .g-haz{border-style:ridge}
+[data-colorblind=true] .csum .g-rec{border-style:solid}
+[data-colorblind=true] .csum .g-ash{border-style:dashed}
+[data-colorblind=true] .rfact{border-top-width:8px}
+[data-colorblind=true] .rfact:nth-child(3n+2){border-top-style:dashed}
+[data-colorblind=true] .rfact:nth-child(3n){border-top-style:dotted}
+[data-colorblind=true] .rfact small,[data-colorblind=true] .rt th{border:1px solid var(--ink)}
+@media(max-width:860px){.rs-intro{grid-template-columns:1fr}}
+@media(max-width:560px){.crow{grid-template-columns:1fr 52px}.clab{grid-column:1/-1}.rchart{padding:16px}.rkey{padding:22px 16px}}
 @media(max-width:900px){.tips,.stats{grid-template-columns:1fr}}
-@media(max-width:1100px){
+@media(max-width:1280px){
 .burger{display:flex}
+.links a{font-size:1rem}
 .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--surf);padding:12px 4%;box-shadow:0 10px 20px rgba(0,0,0,.15);transform:translateY(-130%);opacity:0;pointer-events:none;transition:.3s}
 .links.open{transform:none;opacity:1;pointer-events:auto}}
 @media(max-width:768px){
@@ -343,8 +503,71 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .bin{padding:14px 4px 10px}.bin .bn{font-size:.82rem}.bin small{font-size:.62rem}.nm{font-size:.95rem}
 .sum{grid-template-columns:repeat(2,1fr)}.ovc{padding:22px 16px}}
 @media(hover:none){.bin kbd{display:none}}
-@media(max-width:420px){.logo{font-size:1.05rem}.icon-btn{width:38px;height:38px;font-size:1rem}.tools{gap:6px}}
+@media(max-width:360px){#cb{display:none}}
+@media(max-width:420px){.logo{font-size:17px}.icon-btn{width:38px;height:38px;font-size:1rem}.tools{gap:6px}}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
+/* ===== Хөдөлгөөн ба дэлгэцийн хариу үйлдэл ===== */
+a,button,[role=button],[role=switch],[role=tab],input,.chip,.bin,.opt,.crow,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@keyframes cardIn{from{opacity:0;transform:translate3d(0,18px,0) scale(.97)}}
+@keyframes revealUp{from{opacity:0;transform:translate3d(0,26px,0)}}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,22px,0)}}
+@keyframes viewIn{from{opacity:0;transform:translate3d(var(--vx,24px),0,0) scale(.985)}}
+@keyframes viewOut{to{opacity:0;transform:translate3d(var(--ox,-18px),0,0) scale(.985)}}
+@keyframes okPop{0%{transform:scale(.96)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes flashFade{from{opacity:1}to{opacity:0}}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.14)}}
+.view.go{animation:viewIn .42s cubic-bezier(.2,.8,.2,1) backwards}
+.view.out{animation:viewOut .15s cubic-bezier(.4,0,1,1) forwards}
+.hero .wrap>*{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero .wrap>:nth-child(2){animation-delay:.08s}.hero .wrap>:nth-child(3){animation-delay:.16s}.hero .wrap>:nth-child(4){animation-delay:.24s}.hero .wrap>:nth-child(5){animation-delay:.34s}
+/* Скролл хийхэд гарч ирэх */
+html.js .rvl{opacity:0}
+html.js .rvl.in{opacity:1;animation:revealUp .65s cubic-bezier(.2,.75,.25,1) backwards;animation-delay:calc(var(--d,0) * 80ms)}
+html.js .sec h2.rvl::after,html.js .gsec h2.rvl::after{transform:scaleX(0);transition:transform .7s .25s cubic-bezier(.2,.8,.2,1)}
+html.js .sec h2.rvl.in::after,html.js .gsec h2.rvl.in::after{transform:none}
+/* Картуудын шүүлт, шинэчлэлт */
+#sg .card,#dg .card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 55ms)}
+.crow{animation:cardIn .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 35ms)}
+.cfill{transition-delay:calc(var(--i,0) * 45ms)}
+.csum div{animation:cardIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+/* Товч, картын хариу үйлдэл */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translate3d(-120%,0,0);transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.btn:hover::after{transform:translate3d(120%,0,0)}
+.btn:active,.chip:active,.icon-btn:active,.atog:active,.acard:active,.arb:active{transform:scale(.94);transition-duration:.08s}
+.opt:hover:not(:disabled){transform:translateX(5px)}
+.opt:active:not(:disabled){transform:scale(.98);transition-duration:.08s}
+.card:active,.tip:active,.rfact:active,.vcard:active{transform:translateY(-2px) scale(.99);transition-duration:.1s}
+.links a{transition:background .25s,color .25s,transform .25s}
+.links a:active{transform:scale(.95)}
+@media(hover:hover){
+.card,.tip,.rfact,.vcard{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover,.tip:hover,.rfact:hover,.vcard:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 18px 36px color-mix(in srgb,var(--c) 32%,transparent),0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+}
+#top{transform:translate3d(0,14px,0) scale(.9);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+#top.show{transform:none}
+/* Викторина */
+.qq{animation:cardIn .4s cubic-bezier(.2,.8,.2,1) both}
+.opt{animation:cardIn .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.opt.ok{animation:okPop .5s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 0 4px color-mix(in srgb,var(--okb) 28%,transparent)}
+.opt.bad{animation:shake .45s}
+.res .big{animation:okPop .6s cubic-bezier(.3,1.6,.5,1)}
+/* Тоглоом */
+#hs-c{position:relative}
+#hs-c.hot::after{content:"";position:absolute;inset:-3px;border:2px solid rgb(var(--a3r));border-radius:18px;pointer-events:none;animation:ring 1.2s ease-out infinite}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0}
+.stage.fx-ok::before{background:radial-gradient(circle at 50% 55%,rgba(var(--a1r),.5),transparent 70%);animation:flashFade .5s ease-out forwards}
+.stage.fx-bad::before{background:radial-gradient(circle at 50% 55%,rgba(var(--a4r),.45),transparent 70%);animation:flashFade .5s ease-out forwards}
+.fly{position:absolute;z-index:65;font-size:4rem;line-height:1;pointer-events:none;will-change:transform,opacity;transform:translate(-50%,-50%);transition:transform .4s cubic-bezier(.5,0,.75,.4),opacity .4s}
+/* Хүртээмжийн самбар */
+.a11y{will-change:transform}
+.a11y.show .a11y-s{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+.a11y.show .a11y-s:nth-child(2){animation-delay:.1s}
+.a11y.show .a11y-f{animation:cardIn .5s .18s cubic-bezier(.2,.8,.2,1) backwards}
+@media(max-width:768px){.a11y-ov{backdrop-filter:none}}
+/* Хөдөлгөөн багасгах горим («Хөдөлгөөн багасгах» эсвэл «Өнгө багасгах») */
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.calm .card:hover,html.calm .tip:hover,html.calm .rfact:hover,html.calm .vcard:hover,html.calm .stat:hover,html.calm .btn:hover,html.calm .opt:hover{transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -354,11 +577,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="wrap">
 <a href="#home" class="logo">♻️ Цэвэр<b>Монгол</b></a>
 <nav><ul class="links" id="links">
-<li><a href="#home">Нүүр</a></li><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#videos">Видео</a></li><li><a href="#dir">Дахивар цэгүүд</a></li>
+<li><a href="#home">Нүүр</a></li><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#research">Судалгаа</a></li><li><a href="#videos">Видео</a></li><li><a href="#dir">Дахивар цэгүүд</a></li>
 </ul></nav>
 <div class="tools">
 <button class="icon-btn" id="theme" aria-label="Өнгөний горим солих" title="Харанхуй / Гэрэлтэй горим">🌙</button>
 <button class="icon-btn" id="cb" aria-pressed="false" aria-label="Өнгө ялгах горим" title="Өнгө ялгах горим (өнгө ялгахад бэрхшээлтэй хүмүүст)">👁️</button>
+<button class="icon-btn" id="a11yBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y" aria-label="Хүртээмжийн тохиргоо" title="Хүртээмжийн тохиргоо"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M4 8.2c0-.6.5-1 1-1h14c.6 0 1 .4 1 1s-.4 1-1 1h-4.3v4.1l1.9 6.4c.2.7-.2 1.3-.9 1.5-.6.2-1.3-.2-1.5-.8L12 15.6l-1.2 4.8c-.2.6-.9 1-1.5.8-.7-.2-1.100-.8-.9-1.5l1.9-6.4V9.2H5c-.6 0-1-.4-1-1z"/></svg></button>
 <button class="icon-btn burger" id="burger" aria-label="Цэс нээх" aria-expanded="false"><i></i><i></i><i></i></button>
 </div>
 </div>
@@ -403,11 +627,108 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <li>Хогоо гэртээ төрлөөр нь ангил.</li><li>Сав баглаа боодлыг зайлж цэвэрлээд хай.</li><li>Дахивар авах цэгт тогтмол хүргэ.</li><li>Органик хогоор бордоо хийж үз.</li></ul></article>
 </div></div></section>
 
+<section class="sec alt" id="research"><div class="wrap">
+<h2>Хог хаягдлын судалгаа</h2><p class="sub">Улаанбаатар болон Монгол орны хог хаягдлын өнөөгийн байдал, эх үүсвэр дээр нь ангилах хэрэгцээ.</p>
+
+<div class="rs-intro">
+<div>
+<h3>Өнөөгийн байдал</h3>
+<p>Монгол Улсад 2018 онд 3.4 сая гаруй тонн хог хаягдал үүссэн нь 2008 оныхоос ойролцоогоор 4 дахин их үзүүлэлт юм. Улаанбаатар нь улсын хүн амын тал орчмыг агуулж, нийт хогийн 60 орчим хувийг үүсгэдэг боловч хотын нэлээд хэсэгт хог хаягдлын хэвийн үйлчилгээ хүрч чаддаггүй.</p>
+<p>Судалгаанд дурдсанаар хогийн ойролцоогоор 97 хувь нь нээлттэй цэгт хаягддаг. Нийт хогийн 50 орчим хувийг дахин боловсруулах боломжтой гэж үнэлдэг ч бодитоор дахин боловсруулагдаж буй нь ердөө 0.31 хувь байна. Судлаачид хогийг ихэвчлэн ангилалгүй хаядаг, холимог цуглуулдаг байдлыг гол бэрхшээлийн нэг гэж онцолдог.</p>
+</div>
+<div>
+<h3>Яагаад эх үүсвэр дээр ангилах вэ?</h3>
+<ul class="why">
+<li><b>Цэвэр дахивар.</b> Эх үүсвэр дээр цэвэр ангилагдсан дахивар одоогоор 0–1 хувьд л хүрдэг гэж үнэлэгдсэн.</li>
+<li><b>Хогийн цэгийн ачаалал.</b> Урьдчилан ангилж, дахиврыг тусад нь цуглуулбал хогийн цэгт хаягдах хогийг 30–40 хувиар бууруулах боломжтой гэж судалгаанд дурдсан.</li>
+<li><b>Органик хог.</b> 2019 оны судалгаагаар орон сууцны өрхийн зуны хогны 41 хувь нь хоолны хаягдал байсан нь бордоо болгох боломжтой үнэт зүйл.</li>
+<li><b>Аюултай хог.</b> Батарей, цахилгаан хаягдлыг тусад нь өгвөл хөрс, усны бохирдлоос сэргийлнэ.</li>
+</ul>
+</div>
+</div>
+
+<h3 class="rs-h">Тоон үзүүлэлтүүд</h3>
+<div class="rfacts" id="rfacts">
+<article class="rfact"><strong><span class="cu" data-to="97" data-suf="%">97%</span></strong><span>Хогийн нээлттэй цэгт хаягддаг хувь (2018)</span><small>Sustainability, 2021</small></article>
+<article class="rfact"><strong><span class="cu" data-to="0.31" data-dec="2" data-suf="%">0.31%</span></strong><span>Бодитоор дахин боловсруулагдаж буй хувь (боломжтой нь ~50%)</span><small>Sustainability, 2021</small></article>
+<article class="rfact"><strong><span class="cu" data-to="60" data-pre="~" data-suf="%">~60%</span></strong><span>Улсын нийт хогийн Улаанбаатарт үүсэх хувь</span><small>Sustainability, 2021</small></article>
+<article class="rfact"><strong><span class="cu" data-to="1.12" data-dec="2" data-suf=" кг">1.12 кг</span></strong><span>Улаанбаатарт нэг хүнд ногдох өдрийн хог (2015, доод тооцоо)</span><small>Sustainability, 2017</small></article>
+<article class="rfact"><strong>0–1%</strong><span>Эх үүсвэр дээр цэвэр ангилагдсан дахиврын хувь</span><small>Sustainability, 2017</small></article>
+<article class="rfact"><strong>30–40%</strong><span>Урьдчилан ангилснаар хогийн цэгт хаягдах хогийг бууруулах боломж</span><small>Sustainability, 2021</small></article>
+</div>
+
+<div class="rchart">
+<h3 class="rs-h">Улаанбаатарын өрхийн хог юунаас бүрддэг вэ?</h3>
+<div class="chips" id="rtabs" role="group" aria-label="Судалгаа сонгох">
+<button class="chip on" data-k="a19">2019 он · үнстэй</button>
+<button class="chip" data-k="x19">2019 он · үнсгүй (тооцоолсон)</button>
+<button class="chip" data-k="j10">2010–2011 он · JICA</button>
+</div>
+<p class="rnote" id="rnote"></p>
+<div id="rbars" role="group" aria-label="Хогийн найрлагын график"></div>
+<div class="cleg" aria-label="Тэмдэглэгээ">
+<span class="g-org"><i></i><b class="shp" aria-hidden="true">◆</b>Органик</span>
+<span class="g-rec"><i></i><b class="shp" aria-hidden="true">■</b>Дахивар болох</span>
+<span class="g-haz"><i></i><b class="shp" aria-hidden="true">★</b>Аюултай</span>
+<span class="g-gen"><i></i><b class="shp" aria-hidden="true">▬</b>Энгийн</span>
+<span class="g-ash"><i></i><b class="shp" aria-hidden="true">▲</b>Үнс</span>
+</div>
+<div class="csum" id="rsum"></div>
+<div class="cinfo" id="rinfo" aria-live="polite">👆 Графикийн мөр дээр дарж, тухайн хогийг хаана хаяхыг харна уу.</div>
+<p class="rnote" style="margin:12px 0 0">Хоёр судалгааны он, арга зүй өөр (2010–2011 оных үнсийг оруулаагүй) тул тоонуудыг шууд харьцуулахад болгоомжтой хандана уу.</p>
+</div>
+
+<div class="rtw" role="region" aria-label="Хогийн төрлийн харьцуулалтын хүснэгт" tabindex="0">
+<table class="rt"><caption>Өрхийн хог ангиллаар (2019 оны судалгаа, жилийн дундаж)</caption>
+<thead><tr><th>Хогийн төрөл</th><th>Үнстэй</th><th>Үнсгүй (тооцоолсон)</th><th>Хаана хаях вэ</th><th>Яагаад чухал вэ</th></tr></thead>
+<tbody id="rtb"></tbody></table>
+</div>
+
+<h3 class="rs-h rbar-h">Ангилахад тулгардаг гол бэрхшээлүүд</h3>
+<div class="grid rbar-g">
+<article class="card" style="--c:var(--k-plastic)"><div class="ch"><div class="ci">🚛</div><h3>Ангилсан хогийг тусад нь авах систем хомс</h3></div><p>Өргөн хүрээтэй ангилах хөтөлбөр байхгүй, холимог цуглуулалт иргэдийн урам зоригийг бууруулдаг.</p><p><span class="badge">Sustainability, 2017</span></p></article>
+<article class="card" style="--c:var(--k-organic)"><div class="ch"><div class="ci">📍</div><h3>Сав, цуглуулах цэг дутмал</h3></div><p>Ойр хавьд ангилах сав, байгууламж хангалтгүй байх нь өрхүүд ангилах магадлалыг бууруулдаг.</p><p><span class="badge">Sustainability, 2021</span></p></article>
+<article class="card" style="--c:var(--k-paper)"><div class="ch"><div class="ci">❓</div><h3>Ангиллын дүрэм тодорхойгүй</h3></div><p>Ангилах хүсэлтэй ч төрлийг нь ялгаж мэддэггүй өрх олон. Судалгаа илүү тодорхой, ил тод дүрэм гаргахыг зөвлөдөг.</p><p><span class="badge">Sustainability, 2021</span></p></article>
+<article class="card" style="--c:var(--k-glass)"><div class="ch"><div class="ci">🏭</div><h3>Дахивар авах зах зээл цөөн</h3></div><p>Дотоодод эцсийн хэрэглэгч цөөн, хувийн салбар зөвхөн ашигтай зүйлийг түүдэг тул бусад дахивар боловсруулагдалгүй үлддэг.</p><p><span class="badge">JICA, 2012</span></p></article>
+<article class="card" style="--c:var(--k-hazard)"><div class="ch"><div class="ci">🏢</div><h3>Орон сууцны хог шүүрэх хоолой</h3></div><p>Холимог хаяхад зориулагдсан тул байрны түвшинд ангилахад саад болдог.</p><p><span class="badge">JICA, 2012</span></p></article>
+<article class="card" style="--c:var(--d2)"><div class="ch"><div class="ci">🔥</div><h3>Өвлийн үнс</h3></div><p>Гэр хорооллын өрхийн хогны 75.2 хувь нь өвөл үнс байдаг бөгөөд ангилсан хогтой холилдох эрсдэлтэй.</p><p><span class="badge">Temuujin, 2023</span></p></article>
+</div>
+
+<div class="rkey">
+<h3>Судалгаанаас авах гол дүгнэлт</h3>
+<ol>
+<li><b>Хоолны хаягдлаа тусад нь ав.</b> Орон сууцны хогны хамгийн том хэсэг (зун 41%) нь хоол хүнс.</li>
+<li><b>Шил, цаас, хуванцар, лонхоо цэвэр, хуурай байлгаж тусад нь цуглуул.</b> Бохирдсон дахивар дахин боловсруулахад хэцүү болдог.</li>
+<li><b>Гэр хорооллын үнсийг</b> хуванцар, шилтэй хольж хаяхгүй.</li>
+<li><b>Батарей, цахилгаан хаягдлыг</b> дахивар авах цэгт тусад нь хүргэ.</li>
+<li><b>Хороо, байрныхаа удирдлагаас</b> ангиллын сав, цуглуулах цэг тавихыг хүс. Дэд бүтэц дутмал нь гол саад юм.</li>
+</ol>
+<div class="acts"><a href="#game" class="btn btn-l">🎮 Тоглоомоор дадлагажих</a><a href="#sorting" class="btn btn-o">♻️ Ангиллын хөтөч</a><a href="#dir" class="btn btn-o">📍 Дахивар цэг олох</a></div>
+</div>
+
+<details class="rsrc"><summary>📚 Эх сурвалж</summary>
+<ol>
+<li>Byamba, B.; Ishikawa, M. <a href="https://www.mdpi.com/2071-1050/9/6/896" target="_blank" rel="noopener noreferrer">Municipal Solid Waste Management in Ulaanbaatar, Mongolia: Systems Analysis</a>. Sustainability, 2017, 9(6), 896.</li>
+<li><a href="https://www.mdpi.com/2071-1050/13/20/11346" target="_blank" rel="noopener noreferrer">Household Waste Separation Intentions in Mongolia: Persuasive Communication Leads to Perceived Convenience and Behavioral Control</a>. Sustainability, 2021, 13(20), 11346.</li>
+<li>Temuujin, J. <a href="https://doi.org/10.5564/pmas.v63i01.2802" target="_blank" rel="noopener noreferrer">Potential directions for the use of various types of waste in Mongolia</a>. Proceedings of the Mongolian Academy of Sciences, 2023, 63(1). (2019 оны өрхийн хогийн найрлагын судалгааны хүснэгт)</li>
+<li>JICA. <a href="https://openjicareport.jica.go.jp/pdf/12081832_01.pdf" target="_blank" rel="noopener noreferrer">Ulaanbaatar Waste Management Capacity Development Project, Completion Report</a>, 2012.</li>
+<li>UNEP IETC. <a href="https://wedocs.unep.org/20.500.11822/30974" target="_blank" rel="noopener noreferrer">Ulaanbaatar Household Waste Composition Study Report 2018</a> (бүрэн тайлан, монгол хэлээр).</li>
+</ol>
+<p>Тоо баримтууд дээрх эх сурвалжаас авсан бөгөөд зарим нь хуучирсан байж болно. «Үнсгүй» тооцоо, «бусад (үлдэгдэл)» мөр болон ангиллын бүлэглэлт нь манай тооцоолол юм.</p>
+</details>
+</div></section>
+
 <section class="sec" id="videos"><div class="wrap">
 <h2>Видео хичээлүүд</h2><p class="sub">Хог ангилах, хуванцарын бохирдол, дахин боловсруулах талаар богино, сонирхолтой видеонууд.</p>
 <p class="vnote">🌐 Эдгээр нь англи хэлтэй TED-Ed видеонууд. Тоглуулагчийн ⚙️ цэснээс хадмал орчуулга (CC)-г асаагаарай.</p>
 <!--
-
+  ============ ВИДЕОГОО ӨӨРИЙНХӨӨРӨӨ СОЛИХ ЗААВАР ============
+  Карт бүрийн  <div class="vframe" data-yt="...">  дотор YouTube-ийн ЛИНК эсвэл 11 тэмдэгтийн ID-г солино.
+  Ж: https://www.youtube.com/watch?v=ABCDEFGHIJK  ->  data-yt="ABCDEFGHIJK"  (бүтэн линкийг шууд тавьсан ч болно)
+  data-title    : тоглуулагчийн нэр (дэлгэц уншигчид зориулсан)
+  <h3> ба <p>   : картын гарчиг, тайлбар. "YouTube дээр үзэх" холбоос автоматаар шинэчлэгдэнэ.
+  Нэмэлт карт хэрэгтэй бол доорх <article class="vcard">...</article> блокыг хуулж давхарлаарай.
+-->
 <div class="vgrid">
 
 <!-- ВИДЕО 1: дахин боловсруулалтын төөрөгдөл (TED-Ed, Shannon Odell) -->
@@ -524,10 +845,48 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <footer class="foot">
 <div class="wrap">
 <div><a href="#home" class="logo">♻️ Цэвэр<b>Монгол</b></a><p>Хог хаягдлын зөв соёлыг төлөвшүүлж, Монгол орны байгалийг хойч үедээ өвлүүлэхэд зориулсан боловсролын сайт.</p></div>
-<div><h4>Холбоос:Чи залгаад хэрэг байхгүй угаасаа утасаа авахгүй. 30000500 5026550039.</h4><ul><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#videos">Видео</a></li><li><a href="#dir">Дахивар цэгүүд</a></li></ul></div>
+<div><h4>Холбоос</h4><ul><li><a href="#game">Тоглоом</a></li><li><a href="#sorting">Хог ангилах</a></li><li><a href="#quiz">Сорил</a></li><li><a href="#tips">Зөвлөгөө</a></li><li><a href="#research">Судалгаа</a></li><li><a href="#videos">Видео</a></li><li><a href="#dir">Дахивар цэгүүд</a></li></ul></div>
 </div>
-<p class="copy">© <span id="yr"></span> Манай багийн эрх хуулиар хуулиар хамгаалагдсан, итгэхгүй бол асуу.</p>
+<p class="copy">© <span id="yr"></span> ЦэвэрМонгол. Бүх эрх хуулиар хамгаалагдсан.</p>
 </footer>
+<div class="a11y-ov" id="a11yOv" hidden></div>
+<aside class="a11y" id="a11y" role="dialog" aria-modal="true" aria-labelledby="a11yT" hidden>
+<div class="a11y-h"><h2 id="a11yT">♿ Хүртээмжийн тохиргоо</h2><button class="a11y-x" id="a11yX" aria-label="Хаах">✕</button></div>
+<div class="a11y-b">
+<section class="a11y-s" aria-labelledby="a11yC">
+<h3 id="a11yC">🎨 Өнгө</h3>
+<div class="acards">
+<button class="acard" data-fx="gray" aria-pressed="false"><span class="ai">🌓</span>Хар цагаан<small>Бүх өнгийг саарал болгоно</small></button>
+<button class="acard" data-fx="contrast" aria-pressed="false"><span class="ai">🔆</span>Өнгөний ялгарал<small>Контрастыг нэмэгдүүлнэ</small></button>
+<button class="acard" data-fx="muted" aria-pressed="false"><span class="ai">🎚️</span>Өнгө багасгах<small>Өнгөний ханалтыг бууруулна</small></button>
+<button class="acard" id="a11yCb" aria-pressed="false"><span class="ai">👁️</span>Өнгө ялгах горим<small>Өнгө ялгахад хялбар палитр</small></button>
+</div>
+<button class="alink" id="aColorReset">↺ Тохиргоо сэргээх</button>
+</section>
+<section class="a11y-s" aria-labelledby="a11yK">
+<h3 id="a11yK">🔤 Контентийн тохиргоо</h3>
+<div class="atabs" role="tablist" aria-label="Фонтын тохиргоо">
+<button class="atab" role="tab" data-tab="fs" aria-selected="true">Фонтын хэмжээ</button>
+<button class="atab" role="tab" data-tab="ws" aria-selected="false">Үгийн зай</button>
+<button class="atab" role="tab" data-tab="ls" aria-selected="false">Үсгийн зай</button>
+</div>
+<div class="apane" role="tabpanel">
+<div class="arng"><button class="arb" id="aMinus" aria-label="Багасгах">−</button><input type="range" id="aRange" min="80" max="160" step="10" value="100"><button class="arb" id="aPlus" aria-label="Нэмэгдүүлэх">+</button></div>
+<div class="arow-h"><span>Одоогийн утга: <b id="aVal">100%</b></span><button class="alink" id="aPaneReset" style="margin:0">Анхны утга</button></div>
+<p class="aprev">Хогоо зөв ангилж, байгалиа хамгаалъя. Цэвэр Монгол — миний гараас эхэлнэ.</p>
+</div>
+<div class="atogs">
+<button class="atog" data-tg="hl" role="switch" aria-checked="false"><span class="tl">Холбоос тодруулах<small>Холбоосыг доогуур зураас, хүрээгээр харуулна</small></span><span class="st">Унтраалттай</span><span class="sw"></span></button>
+<button class="atog" data-tg="bc" role="switch" aria-checked="false"><span class="tl">Курсор томруулах<small>Компьютер дээр хулганы заагчийг томруулна</small></span><span class="st">Унтраалттай</span><span class="sw"></span></button>
+<button class="atog" data-tg="tx" role="switch" aria-checked="false"><span class="tl">Текст томруулах<small>Үндсэн текст, гарчгийг томруулж, мөрийн зайг нэмнэ</small></span><span class="st">Унтраалттай</span><span class="sw"></span></button>
+<button class="atog" data-tg="motion" role="switch" aria-checked="false"><span class="tl">Хөдөлгөөн багасгах<small>Анимацийг багасгана. «Өнгө багасгах» сонгоход автоматаар асна</small></span><span class="st">Унтраалттай</span><span class="sw"></span></button>
+<div id="a11yZoom"><button class="atog" id="aZoom" role="switch" aria-checked="false"><span class="tl">Дэлгэц томруулах<small>Хуудасны агуулгыг бүхэлд нь томруулна (тоглоомоос бусад)</small></span><span class="st">Унтраалттай</span><span class="sw"></span></button>
+<div class="azl" id="aZoomLv" hidden><button class="chip" data-z="110">110%</button><button class="chip" data-z="125">125%</button><button class="chip" data-z="150">150%</button></div></div>
+</div>
+</section>
+</div>
+<div class="a11y-f"><button class="btn btn-g" id="a11yReset">↺ Бүх тохиргоог сэргээх</button></div>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="icon-btn" id="top" aria-label="Дээш буцах">↑</button>
 
@@ -536,6 +895,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const li=a=>a.map(i=>`<li>${i}</li>`).join('');
 const SHP={plastic:'■',paper:'▲',glass:'●',organic:'◆',hazard:'★',general:'▬'};
+
+/* Хөдөлгөөний зөвшөөрөл: OS-ийн "motion багасгах" ба "Хөдөлгөөн багасгах/Өнгө багасгах" горимыг хүндэтгэнэ */
+function motionOK(){return!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('calm')}
+function tween(el,to,dec,suf,dur,delay){
+const fin=(dec?(+to).toFixed(dec).replace(/\.?0+$/,''):String(Math.round(to)))+suf,t0=performance.now()+(delay||0);
+el.textContent=(0).toFixed(dec)+suf;
+(function f(n){if(n<t0){requestAnimationFrame(f);return}const k=Math.min(1,(n-t0)/dur);el.textContent=k<1?(to*(1-Math.pow(1-k,3))).toFixed(dec)+suf:fin;if(k<1)requestAnimationFrame(f)})(performance.now())}
 
 /* Theme */
 const root=document.documentElement,tb=$('#theme');
@@ -546,7 +912,7 @@ tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 /* Өнгө ялгах горим */
 const cbb=$('#cb');let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400)}
-function setCB(on,say){root.dataset.colorblind=on?'true':'false';cbb.classList.toggle('on',on);cbb.setAttribute('aria-pressed',on);cbb.title='Өнгө ялгах горим: '+(on?'асаалттай':'унтраалттай');try{localStorage.setItem('colorblind',on?'true':'false')}catch(e){}if(say)toast('👁️ Өнгө ялгах горим '+(on?'асаалаа':'унтарлаа'))}
+function setCB(on,say){root.dataset.colorblind=on?'true':'false';cbb.classList.toggle('on',on);cbb.setAttribute('aria-pressed',on);cbb.title='Өнгө ялгах горим: '+(on?'асаалттай':'унтраалттай');{const c=$('#a11yCb');if(c)c.setAttribute('aria-pressed',on)}try{localStorage.setItem('colorblind',on?'true':'false')}catch(e){}if(say)toast('👁️ Өнгө ялгах горим '+(on?'асаалаа':'унтарлаа'))}
 setCB(root.dataset.colorblind==='true');
 cbb.onclick=()=>setCB(root.dataset.colorblind!=='true',true);
 
@@ -557,7 +923,7 @@ $$('#links a').forEach(a=>a.onclick=()=>{lk.classList.remove('open');bg.classLis
 const map=Object.fromEntries($$('#links a').map(a=>[a.hash.slice(1),a]));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Object.values(map).forEach(l=>l.classList.remove('on'));map[e.target.id]?.classList.add('on')}}),{rootMargin:'-45% 0px -50% 0px'});
 $$('#siteView section[id]').forEach(s=>io.observe(s));
-addEventListener('scroll',()=>{const h=root.scrollHeight-innerHeight;$('#bar').style.width=(h>0?scrollY/h*100:0)+'%';$('#top').classList.toggle('show',scrollY>500)},{passive:true});
+addEventListener('scroll',()=>{const h=root.scrollHeight-innerHeight;$('#bar').style.transform='scaleX('+(h>0?scrollY/h:0)+')';$('#top').classList.toggle('show',scrollY>500)},{passive:true});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 /* Sorting guide */
@@ -568,7 +934,7 @@ const waste=[
 {id:'organic',c:'#65a30d',ic:'🍎',t:'Органик',inc:['Хүнсний ногоо, жимсний хальс','Өндөгний хальс, цайны шингэн','Үлдсэн хоол, талх','Ногоон өвс, навч'],prep:['Хуванцар уутнаас тусад нь хай','Боломжтой бол бордоо хий','Шингэнийг шүүж хаях'],no:['Яс, том хэмжээний мах','Хуванцар, металл','Тамхины иш']},
 {id:'hazard',c:'#dc2626',ic:'🔋',t:'Аюултай хог',inc:['Хуучин батарей, аккумулятор','Хугарсан термометр','Лак, будгийн сав, химийн бодис','Цахилгаан хаягдал'],prep:['Тусдаа битүү саванд хий','Цуглуулах цэгт тусад нь хүргэ','Хүүхдийн гарт хүрэхээргүй газар хадгал'],no:['Энгийн хогийн савд хаях','Шатаах','Бусад хогтой хольж хаях']}];
 function renderW(f='all'){
-$('#sg').innerHTML=waste.filter(w=>f==='all'||w.id===f).map(w=>`<article class="card" data-k="${w.id}" style="--c:var(--k-${w.id})"><div class="ch"><div class="ci">${w.ic}</div><h3>${w.t}<span class="shp" aria-hidden="true">${SHP[w.id]}</span></h3></div><h4 class="yes">Юу орох вэ?</h4><ul>${li(w.inc)}</ul><h4 class="pr">Хэрхэн бэлтгэх вэ?</h4><ul>${li(w.prep)}</ul><h4 class="no">Юу хориглох вэ?</h4><ul class="no">${li(w.no)}</ul></article>`).join('')}
+$('#sg').innerHTML=waste.filter(w=>f==='all'||w.id===f).map((w,ix)=>`<article class="card" data-k="${w.id}" style="--c:var(--k-${w.id});--i:${ix}"><div class="ch"><div class="ci">${w.ic}</div><h3>${w.t}<span class="shp" aria-hidden="true">${SHP[w.id]}</span></h3></div><h4 class="yes">Юу орох вэ?</h4><ul>${li(w.inc)}</ul><h4 class="pr">Хэрхэн бэлтгэх вэ?</h4><ul>${li(w.prep)}</ul><h4 class="no">Юу хориглох вэ?</h4><ul class="no">${li(w.no)}</ul></article>`).join('')}
 $('#sf').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#sf .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderW(b.dataset.f)};
 renderW();
 
@@ -581,7 +947,7 @@ const quiz=[
 {q:'Ундааны хуванцар лонхыг дахивар цэгт өгөхөөс өмнө юу хийх вэ?',o:['Юу ч хийхгүй','Дотор нь зайлж, дарж жижигрүүлнэ','Түлнэ','Шилэн савтай хамт хийнэ'],a:1,w:'Цэвэр, жижиг эзлэхүүнтэй лонх нь тээвэрлэх, боловсруулахад хялбар бөгөөд бусад хогийг бохирдуулдаггүй.'}];
 const qb=$('#qb');let qi=0,sc=0;
 function showQ(){const q=quiz[qi];
-qb.innerHTML=`<div class="qm"><span>Асуулт ${qi+1} / ${quiz.length}</span><span>Оноо: ${sc}</span></div><div class="pg"><div style="width:${qi/quiz.length*100}%"></div></div><h3 class="qq">${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+qb.innerHTML=`<div class="qm"><span>Асуулт ${qi+1} / ${quiz.length}</span><span>Оноо: ${sc}</span></div><div class="pg"><div style="width:${qi/quiz.length*100}%"></div></div><h3 class="qq">${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}" style="--i:${i}">${o}</button>`).join('')}</div><div id="fb"></div>`;
 $$('.opt',qb).forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
 function pick(i){const q=quiz[qi],os=$$('.opt',qb),last=qi===quiz.length-1;
 os.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('ok')});
@@ -608,7 +974,7 @@ const DC={'Сүхбаатар':'var(--d1)','Баянзүрх':'var(--d2)','Ха�
 let dist='all';
 function renderD(){const t=$('#q').value.trim().toLowerCase();
 const l=drops.filter(d=>(dist==='all'||d[1]===dist)&&(!t||d.flat(2).join(' ').toLowerCase().includes(t)));
-$('#dg').innerHTML=l.map(d=>`<article class="card" style="--c:${DC[d[1]]||'var(--d1)'}"><span class="badge">${d[1]} дүүрэг</span><h3 style="margin-top:10px">${d[0]}</h3><p class="meta">📍 ${d[2]}</p><div class="tags">${d[3].map(x=>`<span class="tag">${x}</span>`).join('')}</div><p class="meta">🕒 ${d[4]}</p></article>`).join('');
+$('#dg').innerHTML=l.map((d,ix)=>`<article class="card" style="--c:${DC[d[1]]||'var(--d1)'};--i:${ix}"><span class="badge">${d[1]} дүүрэг</span><h3 style="margin-top:10px">${d[0]}</h3><p class="meta">📍 ${d[2]}</p><div class="tags">${d[3].map(x=>`<span class="tag">${x}</span>`).join('')}</div><p class="meta">🕒 ${d[4]}</p></article>`).join('');
 $('#de').hidden=l.length>0}
 $('#df').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#df .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');dist=b.dataset.d;renderD()};
 $('#q').oninput=renderD;renderD();
@@ -669,7 +1035,7 @@ function say(t,h,ms){sayEl.className='say '+t;sayEl.innerHTML=h;clearTimeout(say
 function popup(txt,x,y,cls){const s=document.createElement('span');s.className='pp '+(cls||'');s.textContent=txt;s.style.left=Math.max(56,Math.min(rel(gm).w-56,x))+'px';s.style.top=y+'px';fx.appendChild(s);setTimeout(()=>s.remove(),1000)}
 function burst(x,y,n){const E=['🍃','✨','⭐','💚','🌟','♻️'];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=rnd(E);s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*180-90)+'px');s.style.setProperty('--up',-(40+Math.random()*80)+'px');s.style.setProperty('--fall',(20+Math.random()*80)+'px');s.style.setProperty('--r',(Math.random()*480-240)+'deg');fx.appendChild(s);setTimeout(()=>s.remove(),1000)}}
 
-function updHud(){hud.s.textContent=G.score;hud.c.textContent=G.streak;hud.cl.textContent='Комбо ×'+mult();hud.b.textContent=Math.max(G.best,G.score)}
+function updHud(){hud.s.textContent=G.score;hud.c.textContent=G.streak;hud.cl.textContent='Комбо ×'+mult();hud.b.textContent=Math.max(G.best,G.score);$('#hs-c').classList.toggle('hot',G.streak>=3)}
 function updTime(){const s=Math.ceil(G.time/1000);if(hud.t.textContent!=s)hud.t.textContent=s;hud.bar.style.width=Math.min(100,G.time/600)+'%';const low=G.time<=10000&&G.state==='play';hud.pt.classList.toggle('low',low);hud.barBox.classList.toggle('low',low)}
 
 function resetPos(){itemEl.style.transition='none';itemEl.style.transform='';void itemEl.offsetWidth;itemEl.style.transition=''}
@@ -685,6 +1051,11 @@ itemEl.classList.remove('wrong','drag');clearSel();resetPos();
 const inn=itemEl.firstElementChild;inn.style.animation='none';void inn.offsetWidth;inn.style.animation='';
 }
 
+function fly(e,a,b){if(!motionOK())return;
+const n=document.createElement('span');n.className='fly';n.textContent=e;n.style.left=a.x+'px';n.style.top=a.y+'px';fx.appendChild(n);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transform=`translate(calc(-50% + ${b.x-a.x}px),calc(-50% + ${b.y-a.y}px)) scale(.25) rotate(25deg)`;n.style.opacity='.15'}));
+setTimeout(()=>n.remove(),460)}
+function stageFx(k){if(!motionOK())return;const st=$('#gstage');st.classList.remove('fx-ok','fx-bad');void st.offsetWidth;st.classList.add('fx-'+k);setTimeout(()=>st.classList.remove('fx-'+k),520)}
 function answer(k){
 if(G.state!=='play'||G.busy||!G.cur)return;
 const binEl=$(`.bin[data-bin="${k}"]`),run=G.run;
@@ -692,7 +1063,7 @@ G.busy=true;clearSel();
 if(k===G.cur[2]){
 G.streak++;G.ok++;G.max=Math.max(G.max,G.streak);
 const m=mult(),pts=10*m;G.score+=pts;
-face(binEl,'😋');anim(binEl,'chomp');
+face(binEl,'😋');anim(binEl,'chomp');fly(G.cur[0],rel(emoEl),rel(binEl));stageFx('ok');
 const p=rel(binEl);
 popup('+'+pts+(m>1?' ×'+m:''),p.x,p.y-20);
 burst(p.x,p.y,10+m*3);
@@ -706,7 +1077,7 @@ setTimeout(()=>{if(run===G.run)G.busy=false},220);
 }else{
 G.bad++;G.streak=0;
 if(!G.wrongs.includes(G.curIdx))G.wrongs.push(G.curIdx);
-face(binEl,'🙈');anim(binEl,'shake');
+face(binEl,'🙈');anim(binEl,'shake');stageFx('bad');
 itemEl.classList.add('wrong');
 say('bad',`<span><b>❌ ${G.cur[1]}</b> — ${BINS[G.cur[2]].n}<span class="shp" aria-hidden="true">${SHP[G.cur[2]]}</span> савд хаяна. ${G.cur[3]}</span>`,3600);
 updHud();
@@ -744,7 +1115,7 @@ itemEl.addEventListener('contextmenu',e=>e.preventDefault());
 itemEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSel()}});
 binsEl.addEventListener('click',e=>{const b=e.target.closest('.bin');if(b)answer(b.dataset.bin)});
 addEventListener('keydown',e=>{
-if(gameV.hidden||G.state!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;
+if(gameV.hidden||G.state!=='play'||e.ctrlKey||e.metaKey||e.altKey||root.classList.contains('a11y-open'))return;
 if(/^[1-6]$/.test(e.key))answer(BKEYS[+e.key-1]);
 else if(e.key==='p'||e.key==='P'||e.key==='Escape')pauseGame();
 });
@@ -801,18 +1172,130 @@ el.appendChild(f);
 const a=el.closest('.vcard').querySelector('.vlink');if(a)a.href='https://www.youtube.com/watch?v='+encodeURIComponent(id);
 });
 
+/* ===== Хүртээмжийн тохиргоо ===== */
+const AY=window.A11Y,aov=$('#a11yOv'),ap=$('#a11y'),abtn=$('#a11yBtn');
+let aTab='fs',aLast=null,aTm;
+const AS={fs:{min:80,max:160,step:10,fmt:v=>v+'%'},ws:{min:0,max:10,step:1,fmt:v=>v?'+'+(v*.05).toFixed(2)+'em':'Анхны'},ls:{min:0,max:12,step:1,fmt:v=>v?'+'+(v*.01).toFixed(2)+'em':'Анхны'}};
+if(!(window.CSS&&CSS.supports&&CSS.supports('zoom','1.25')))$('#a11yZoom').hidden=true;
+function syncA(){const s=AY.s;
+$$('[data-fx]').forEach(b=>b.setAttribute('aria-pressed',s.color===b.dataset.fx));
+$$('.atab').forEach(t=>{const on=t.dataset.tab===aTab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+const sp=AS[aTab],r=$('#aRange');r.min=sp.min;r.max=sp.max;r.step=sp.step;r.value=s[aTab];
+r.setAttribute('aria-label',$('.atab[aria-selected=true]').textContent.trim());
+$('#aVal').textContent=sp.fmt(s[aTab]);
+$$('.atog[data-tg]').forEach(b=>{const on=!!s[b.dataset.tg];b.setAttribute('aria-checked',on);$('.st',b).textContent=on?'Асаалттай':'Унтраалттай'});
+const z=$('#aZoom');z.setAttribute('aria-checked',!!s.zm);$('.st',z).textContent=s.zm?s.zm+'%':'Унтраалттай';
+$('#aZoomLv').hidden=!s.zm;$$('#aZoomLv .chip').forEach(c=>c.classList.toggle('on',+c.dataset.z===s.zm))}
+function setA(p){Object.assign(AY.s,p);AY.apply();AY.save();syncA()}
+function openA(){clearTimeout(aTm);aLast=document.activeElement;if(G.state==='play')pauseGame();
+ap.hidden=false;aov.hidden=false;void ap.offsetWidth;ap.classList.add('show');aov.classList.add('show');
+root.classList.add('a11y-open');abtn.setAttribute('aria-expanded','true');$('#a11yX').focus({preventScroll:true})}
+function closeA(){ap.classList.remove('show');aov.classList.remove('show');root.classList.remove('a11y-open');abtn.setAttribute('aria-expanded','false');
+aTm=setTimeout(()=>{ap.hidden=true;aov.hidden=true},360);if(aLast&&aLast.focus)aLast.focus({preventScroll:true})}
+abtn.onclick=()=>root.classList.contains('a11y-open')?closeA():openA();
+$('#a11yX').onclick=closeA;aov.onclick=closeA;
+document.addEventListener('keydown',e=>{if(!root.classList.contains('a11y-open'))return;
+if(e.key==='Escape'){e.preventDefault();closeA();return}
+if(e.key!=='Tab')return;
+const f=$$('button,input,[tabindex="0"]',ap).filter(x=>!x.disabled&&x.offsetParent!==null&&x.tabIndex>=0);if(!f.length)return;
+const a=f[0],z=f[f.length-1];
+if(!ap.contains(document.activeElement)){e.preventDefault();a.focus()}
+else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+$$('[data-fx]').forEach(b=>b.onclick=()=>setA({color:AY.s.color===b.dataset.fx?'none':b.dataset.fx}));
+$('#a11yCb').onclick=()=>setCB(root.dataset.colorblind!=='true',true);
+$('#aColorReset').onclick=()=>{setA({color:'none'});setCB(false);toast('🎨 Өнгөний тохиргоо сэргээгдлээ')};
+$$('.atab').forEach(t=>{t.onclick=()=>{aTab=t.dataset.tab;syncA()};
+t.onkeydown=e=>{const k=['ArrowLeft','ArrowRight'].indexOf(e.key);if(k<0)return;e.preventDefault();const ts=$$('.atab'),n=ts[(ts.indexOf(t)+(k?1:ts.length-1))%ts.length];aTab=n.dataset.tab;syncA();n.focus()}});
+$('#aRange').oninput=e=>setA({[aTab]:+e.target.value});
+const nudge=d=>{const sp=AS[aTab];setA({[aTab]:Math.min(sp.max,Math.max(sp.min,AY.s[aTab]+d*sp.step))})};
+$('#aMinus').onclick=()=>nudge(-1);$('#aPlus').onclick=()=>nudge(1);
+$('#aPaneReset').onclick=()=>setA({[aTab]:AY.D[aTab]});
+$$('.atog[data-tg]').forEach(b=>b.onclick=()=>setA({[b.dataset.tg]:!AY.s[b.dataset.tg]}));
+$('#aZoom').onclick=()=>setA({zm:AY.s.zm?0:125});
+$$('#aZoomLv .chip').forEach(c=>c.onclick=()=>setA({zm:+c.dataset.z}));
+$('#a11yReset').onclick=()=>{setA(Object.assign({},AY.D));setCB(false);toast('↺ Бүх тохиргоо анхны байдалд орлоо')};
+(function(){let x0=0,y0=0,on=false;
+ap.addEventListener('touchstart',e=>{on=!e.target.closest('input');const q=e.touches[0];x0=q.clientX;y0=q.clientY},{passive:true});
+ap.addEventListener('touchend',e=>{if(!on)return;on=false;const q=e.changedTouches[0];if(q.clientX-x0>90&&Math.abs(q.clientY-y0)<60)closeA()},{passive:true})})();
+syncA();
+
+/* ===== Судалгаа ===== */
+const GR={
+org:{s:'◆',n:'Органик',tip:'Органик савд хий, боломжтой бол бордоо болго.'},
+rec:{s:'■',n:'Дахивар болох',tip:'Цэвэр, хуурай байлгаад дахивар цуглуулах саванд тусад нь хий.'},
+haz:{s:'★',n:'Аюултай',tip:'Аюултай хогийг тусад нь Дахивар цэгүүд хэсэгт заасан цэгт хүргэ.'},
+gen:{s:'▬',n:'Энгийн',tip:'Ангилагдах боломжгүй зүйл тул энгийн хогийн савд хая.'},
+ash:{s:'▲',n:'Үнс',tip:'Үнсийг шил, хуванцар зэрэг дахиврын хогтой хольж хаяхгүй, тусад нь хая.'}};
+const RD19=[['Үнс (гэр хорооллын зуух)',48.2,'ash'],['Хоолны хаягдал',15.7,'org'],['Шил',9.6,'rec'],['Угаалгын өрөөний хаягдал',5.6,'gen'],['Цаас',5.3,'rec'],['Бусад',4.0,'gen'],['Лонх',3.6,'rec'],['Хуванцар уут, сав баглаа',3.0,'rec'],['Хатуу хуванцар',1.7,'rec'],['Даавуу, нэхмэл эдлэл',1.3,'gen'],['Метал',1.0,'rec'],['Tetra Pak хайрцаг',0.8,'rec'],['Цахилгаан хаягдал',0.2,'haz']];
+const noAsh=a=>{const t=a.filter(r=>r[2]!=='ash'),m=t.reduce((x,r)=>x+r[1],0);return t.map(r=>[r[0],r[1]/m*100,r[2]])};
+const RSETS={
+a19:{d:RD19,note:'2019 оны судалгаа (жилийн дундаж). Гэр хорооллын зуухны үнс нийт хогийн бараг тал хувийг эзэлдэг: гэр хорооллын өрхийн хогны 75.2% нь өвөл, 26.5% нь зун үнс байдаг.'},
+x19:{d:noAsh(RD19),note:'Манай тооцоо: үнсийг хасаад бусад ангиллыг 100% болгон шилжүүлсэн. 2010–2011 оны судалгаатай харьцуулахад зориулав.'},
+j10:{d:[['Хоолны (органик) хаягдал',33.7,'org'],['Шил, лонх',29,'rec'],['Хуванцар',14,'rec'],['Цаас',7.7,'rec'],['Метал',2.1,'rec'],['Бусад (үлдэгдэл, тооцоолсон)',13.5,'gen']],note:'JICA-ийн 2010–2011 оны судалгаа. Үнсийг оруулаагүй. «Бусад» нь 100%-аас бусад ангиллын нийлбэрийг хассан үлдэгдэл.'}};
+const fmt=v=>(+v).toFixed(1).replace(/\.0$/,'');
+let rk='a19',rcur=[],rvis=!('IntersectionObserver' in window)||!motionOK();
+function renderChart(){
+const S=RSETS[rk];rcur=[...S.d].sort((a,b)=>b[1]-a[1]);const mx=rcur[0][1];
+$('#rnote').textContent=S.note;
+$('#rbars').innerHTML=rcur.map((r,i)=>`<button class="crow g-${r[2]}" data-i="${i}" style="--i:${i}" aria-label="${r[0]}: ${fmt(r[1])}%"><span class="clab"><b class="shp" aria-hidden="true">${GR[r[2]].s}</b>${r[0]}</span><span class="ctrack"><span class="cfill" data-w="${(r[1]/mx*100).toFixed(1)}"></span></span><span class="cval" data-v="${r[1]}">${fmt(r[1])}%</span></button>`).join('');
+if(rvis)fillBars();
+const g={};S.d.forEach(r=>g[r[2]]=(g[r[2]]||0)+r[1]);
+$('#rsum').innerHTML=Object.keys(GR).filter(k=>g[k]).map(k=>`<div class="g-${k}"><b>${fmt(g[k])}%</b><span class="shp" aria-hidden="true">${GR[k].s}</span> ${GR[k].n}</div>`).join('');
+$('#rinfo').textContent='👆 Графикийн мөр дээр дарж, тухайн хогийг хаана хаяхыг харна уу.'}
+function fillBars(){requestAnimationFrame(()=>requestAnimationFrame(()=>{
+$$('#rbars .cfill').forEach(f=>f.style.width=f.dataset.w+'%');
+if(motionOK())$$('#rbars .cval').forEach((v,i)=>tween(v,+v.dataset.v,1,'%',800,i*45))}))}
+if(!rvis)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();rvis=true;fillBars()}},{threshold:.15}).observe($('.rchart'));
+$('#rbars').onclick=e=>{const b=e.target.closest('.crow');if(!b)return;
+$$('#rbars .crow').forEach(x=>x.classList.toggle('sel',x===b));
+const r=rcur[+b.dataset.i];$('#rinfo').innerHTML=`<b>${r[0]} — ${fmt(r[1])}%.</b> ${GR[r[2]].tip}`};
+$('#rtabs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+$$('#rtabs .chip').forEach(c=>c.classList.toggle('on',c===b));rk=b.dataset.k;renderChart()};
+renderChart();
+/* Хүснэгт: график ба нэг өгөгдлөөс үүснэ */
+const RT={
+org:['Органик (хоол хүнс)','Органик сав, боломжтой бол бордоо','Бордоо болж хөрсөнд эргэн орно, хогийн цэгийн ачаалал буурна.'],
+rec:['Дахивар болох материал (шил, лонх, цаас, хуванцар, метал, Tetra Pak)','Төрлөөр нь тусад нь, цэвэр хуурай байдалтай','Холилдож бохирдвол дахин боловсруулахад хэцүү болдог.'],
+haz:['Аюултай (цахилгаан хаягдал, батарей)','Аюултай хог цуглуулах цэг','Бага хэмжээтэй ч хөрс, усыг бохирдуулах эрсдэлтэй тул тусад нь өгнө.'],
+gen:['Энгийн хог (угаалгын өрөөний, даавуу, бусад)','Энгийн хогийн сав','Ангилагдах боломжгүй зүйл л энд ордог тул бусад сав цэвэр үлддэг.'],
+ash:['Үнс (гэр хорооллын зуух)','Тусад нь; шил, хуванцартай хольж болохгүй','Өвөл хогийн дийлэнх болж, ангилсан хогтой холилдох эрсдэлтэй.']};
+(function(){const sum=a=>{const g={};a.forEach(r=>g[r[2]]=(g[r[2]]||0)+r[1]);return g},a=sum(RD19),x=sum(noAsh(RD19));
+$('#rtb').innerHTML=['org','rec','haz','gen','ash'].map(k=>`<tr><td><span class="shp" aria-hidden="true">${GR[k].s}</span> ${RT[k][0]}</td><td class="n">${fmt(a[k])}%</td><td class="n">${x[k]?fmt(x[k])+'%':'—'}</td><td>${RT[k][1]}</td><td>${RT[k][2]}</td></tr>`).join('')})();
+/* Тоон үзүүлэлтийн тоолуур */
+(function(){const el=$$('.cu');if(!el.length||!motionOK()||!('IntersectionObserver' in window))return;
+const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();
+el.forEach(e=>{const to=+e.dataset.to,d=+(e.dataset.dec||0),pre=e.dataset.pre||'',suf=e.dataset.suf||'',t0=performance.now();
+(function f(n){const k=Math.min(1,(n-t0)/1100);e.textContent=pre+(to*(1-Math.pow(1-k,3))).toFixed(d)+suf;if(k<1)requestAnimationFrame(f)})(t0)})},{threshold:.3});
+o.observe($('#rfacts'))})();
+
+/* Скролл хийхэд гарч ирэх (IntersectionObserver) */
+(function(){
+if(!('IntersectionObserver' in window)||!motionOK())return;
+const sel=['.sec h2','.sub','.tip','.vcard','.rfact','.rs-intro','.rchart','.rtw','.rkey','.rsrc','.rbar-g .card','.quiz','.rs-h','.note','#q'].map(x=>'#siteView '+x).join(',');
+const els=$$(sel);
+els.forEach(el=>{const sib=[...el.parentNode.children].filter(c=>c.matches(sel));el.style.setProperty('--d',Math.min(sib.indexOf(el),5));el.classList.add('rvl')});
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(el=>o.observe(el))})();
+
 /* ===== Хуудас солих (Нүүр ⇄ Тоглоом) ===== */
 const siteV=$('#siteView'),gameV=$('#gameView');
-let routed=false;
+let routed=false,rT;
 function route(){
-const h=location.hash.slice(1),g=h==='game',was=!gameV.hidden;
-const changed=g!==was;
-siteV.hidden=g;gameV.hidden=!g;
+clearTimeout(rT);siteV.classList.remove('out');gameV.classList.remove('out');
+const h=location.hash.slice(1),g=h==='game',was=!gameV.hidden,changed=g!==was;
+if(was&&!g)pauseGame();
 Object.values(map).forEach(l=>l.classList.remove('on'));
+if(g)map.game.classList.add('on');
+const swap=()=>{
+siteV.hidden=g;gameV.hidden=!g;
 const v=g?gameV:siteV;
-if(routed&&changed){v.style.setProperty('--vx',g?'28px':'-28px');v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
-if(g){map.game.classList.add('on');if(changed||!routed)scrollTo({top:0,behavior:'instant'})}
-else if(was){pauseGame();const el=h&&document.getElementById(h);el?el.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}
+if(routed&&changed&&motionOK()){v.style.setProperty('--vx',g?'28px':'-28px');v.classList.remove('go');void v.offsetWidth;v.classList.add('go')}
+if(g){if(changed||!routed)scrollTo({top:0,behavior:'instant'})}
+else if(was){const el=h&&document.getElementById(h);el?el.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}
+};
+if(routed&&changed&&motionOK()){const ov=g?siteV:gameV;ov.style.setProperty('--ox',g?'-18px':'18px');ov.classList.add('out');rT=setTimeout(()=>{ov.classList.remove('out');swap()},150)}
+else swap();
 routed=true;
 }
 addEventListener('hashchange',route);
