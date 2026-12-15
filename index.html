@@ -29,6 +29,17 @@ r.classList.toggle('nav-m',s.fs*(s.tx?1.15:1)>=125||s.ls>=6||s.ws>=4||z>1)}};
 A11Y.apply();addEventListener('resize',function(){A11Y.apply()});
 })();
 </script>
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const supabaseUrl = 'https://cfeeezmoopujqlqhvzlf.supabase.co/rest/v1/';
+  const supabaseKey = 'sb_publishable_O1kUcMhuBPj6l-veoOyR2Q_BplGsUht';
+  const supabase = createClient(supabaseUrl, supabaseKey);
+
+  // Жишээ: 'items' хүснэгтээс өгөгдөл унших
+  const { data, error } = await supabase.from('items').select('*');
+  console.log(data, error);
+</script>
 <style>
 :root{--forest:#064e3b;--leaf:#047857;--leaf2:#0f766e;--onleaf:#fff;--sage:#d8f3dc;--bg:#ecfdf5;--surf:#fff;--text:#10231c;--mut:#475569;--soft:#d1fae5;--ink:#064e3b;--line:#bfe3d0;--bad:#b91c1c;--h1:#064e3b;--h2:#0f766e;--h3:#0e7490;--sh:0 4px 16px rgba(6,78,59,.12);--shl:0 14px 30px rgba(6,78,59,.2);--ok:#d1fae5;--okt:#065f46;--badbg:#fee2e2;--warn:#fef3c7;--warnt:#78350f;--r:16px;--mixk:#000;--tA:#dcfce7;--tB:#e0f2fe;--tC:#ede9fe;--tW1:#fef3c7;--tW2:#ffe4f1;--g1:rgba(16,185,129,.2);--g2:rgba(56,189,248,.18);--g3:rgba(251,191,36,.18)}
 [data-theme=dark]{--leaf:#34d399;--leaf2:#2dd4bf;--onleaf:#04251a;--bg:#06120e;--surf:#0e2118;--text:#ecfdf5;--mut:#a7c4b5;--soft:#16392a;--ink:#bbf7d0;--line:#255a42;--bad:#fca5a5;--h1:#03140d;--h2:#0b4a3a;--h3:#0c3b52;--sh:0 4px 16px rgba(0,0,0,.5);--shl:0 14px 30px rgba(0,0,0,.65);--ok:#0f3d2b;--okt:#86efac;--badbg:#3f1a1a;--warn:#3a3210;--warnt:#fde68a;--mixk:#fff;--tA:#0a2a22;--tB:#0b2236;--tC:#1b1638;--tW1:#2b2410;--tW2:#2e1427;--g1:rgba(16,185,129,.18);--g2:rgba(99,102,241,.2);--g3:rgba(244,114,182,.12)}
