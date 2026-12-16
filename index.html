@@ -32,13 +32,14 @@ A11Y.apply();addEventListener('resize',function(){A11Y.apply()});
 <script type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-  const supabaseUrl = 'https://cfeeezmoopujqlqhvzlf.supabase.co/rest/v1/';
+  const supabaseUrl = 'https://cfeeezmoopujqlqhvzlf.supabase.co';
   const supabaseKey = 'sb_publishable_O1kUcMhuBPj6l-veoOyR2Q_BplGsUht';
-  const supabase = createClient(supabaseUrl, supabaseKey);
 
-  // Жишээ: 'items' хүснэгтээс өгөгдөл унших
-  const { data, error } = await supabase.from('items').select('*');
-  console.log(data, error);
+  const supabase = createClient(supabaseUrl, supabaseKey);
+  window.supabase = supabase;
+
+  console.log('Supabase холболт бэлэн!');
+  
 </script>
 <style>
 :root{--forest:#064e3b;--leaf:#047857;--leaf2:#0f766e;--onleaf:#fff;--sage:#d8f3dc;--bg:#ecfdf5;--surf:#fff;--text:#10231c;--mut:#475569;--soft:#d1fae5;--ink:#064e3b;--line:#bfe3d0;--bad:#b91c1c;--h1:#064e3b;--h2:#0f766e;--h3:#0e7490;--sh:0 4px 16px rgba(6,78,59,.12);--shl:0 14px 30px rgba(6,78,59,.2);--ok:#d1fae5;--okt:#065f46;--badbg:#fee2e2;--warn:#fef3c7;--warnt:#78350f;--r:16px;--mixk:#000;--tA:#dcfce7;--tB:#e0f2fe;--tC:#ede9fe;--tW1:#fef3c7;--tW2:#ffe4f1;--g1:rgba(16,185,129,.2);--g2:rgba(56,189,248,.18);--g3:rgba(251,191,36,.18)}
@@ -818,6 +819,14 @@ html.calm .card:hover,html.calm .tip:hover,html.calm .rfact:hover,html.calm .vca
 <li>⏱️ 5 дараалан зөв бол +3 секунд</li>
 <li>⌨️ Гараар 1–6 товч, P — түр зогсоох</li>
 </ul>
+<input
+  type="text"
+  id="playerName"
+  placeholder="Нэрээ оруулна уу"
+  maxlength="20"
+  required
+  style="padding:12px; border-radius:10px; margin:10px; width:80%;"
+>
 <button class="btn btn-g" id="gstart">Тоглож эхлэх 🚀</button>
 </div></div>
 
@@ -844,6 +853,12 @@ html.calm .card:hover,html.calm .tip:hover,html.calm .rfact:hover,html.calm .vca
 <div><b id="o-st">0</b>Дээд комбо</div>
 </div>
 <div class="rv" id="o-rv" hidden></div>
+<div class="leaderboard">
+  <h3>🏆 Шилдэг тоглогчид</h3>
+  <ol id="leaderboardList">
+    <li>Уншиж байна...</li>
+  </ol>
+</div>
 <button class="btn btn-g" id="gagain">🔄 Дахин тоглох</button>
 <p style="margin-top:12px"><a href="#home" class="meta" style="text-decoration:underline">← Нүүр хуудас руу буцах</a></p>
 </div></div>
@@ -900,6 +915,18 @@ html.calm .card:hover,html.calm .tip:hover,html.calm .rfact:hover,html.calm .vca
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="icon-btn" id="top" aria-label="Дээш буцах">↑</button>
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Run Website",
+      "url": "file://${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}
 
 <script>
 'use strict';
@@ -1134,6 +1161,12 @@ else if(e.key==='p'||e.key==='P'||e.key==='Escape')pauseGame();
 /* Game loop */
 function tick(){const n=performance.now();G.time-=n-G.last;G.last=n;if(G.time<=0){G.time=0;updTime();endGame();return}updTime()}
 function startGame(){
+  window.playerName = $('#playerName').value.trim();
+
+if (!window.playerName) {
+  alert('Нэрээ эхлээд оруулна уу!');
+  return;
+}
 clearInterval(G.timer);cancelDrag();
 Object.assign(G,{state:'play',score:0,streak:0,max:0,ok:0,bad:0,time:60000,wrongs:[],busy:false,deck:[],curIdx:-1,run:G.run+1});
 ['#ov-start','#ov-pause','#ov-over'].forEach(s=>$(s).hidden=true);
@@ -1150,9 +1183,54 @@ if(s>=240)return['🦸','Эко Баатар','Вау! Та хог ангила�
 if(s>=120)return['🌿','Байгаль Хамгаалагч','Гайхалтай! Байгаль таныг хамгаалагчаараа бахархаж байна.'];
 if(s>=40)return['🐣','Эко Сурагч','Сайн байна! Улам хурдан, улам зөв болж байна.'];
 return['🌱','Эко Нялх','Сайхан эхлэл! Ангиллын хөтчийг уншаад дахин оролдоорой.']}
+async function loadLeaderboard() {
+  const list = document.getElementById('leaderboardList');
+
+  list.innerHTML = '<li>Уншиж байна...</li>';
+
+  const { data, error } = await window.supabase
+    .from('leaderboard')
+    .select('player_name, score')
+    .order('score', { ascending: false })
+    .limit(10);
+
+  if (error) {
+    list.innerHTML = '<li>Мэдээлэл ачааллахад алдаа гарлаа.</li>';
+    console.error(error);
+    return;
+  }
+
+  list.innerHTML = '';
+
+  data.forEach((player, index) => {
+    const li = document.createElement('li');
+    li.textContent =
+      `${index + 1}. ${player.player_name} — ${player.score} оноо`;
+    list.appendChild(li);
+  });
+
+  if (data.length === 0) {
+    list.innerHTML = '<li>Одоогоор тоглогч алга.</li>';
+  }
+}
 function endGame(){
 clearInterval(G.timer);G.state='over';G.busy=false;cancelDrag();clearSel();
 const tot=G.ok+G.bad,acc=tot?Math.round(G.ok/tot*100):0,r=rankOf(G.score),rec=G.score>G.best&&G.score>0;
+if (window.supabase && window.playerName) {
+  window.supabase
+    .from('leaderboard')
+    .insert({
+      player_name: window.playerName,
+      score: G.score
+    })
+    .then(({ error }) => {
+      if (error) console.error('Оноо хадгалахад алдаа:', error);
+      else {
+  console.log('Оноо Supabase-д хадгалагдлаа!');
+  loadLeaderboard();
+}
+    });
+}
 if(G.score>G.best){G.best=G.score;try{localStorage.setItem('ecoBest',G.best)}catch(e){}}
 $('#o-e').textContent=r[0];$('#o-s').textContent=G.score;$('#o-r').textContent=r[0]+' '+r[1];$('#o-m').textContent=r[2];
 $('#o-ok').textContent=G.ok;$('#o-bad').textContent=G.bad;$('#o-acc').textContent=acc+'%';$('#o-st').textContent=G.max;
